@@ -449,7 +449,7 @@ the sum of its log likelihoods by a weighted sum over the surviving
 observations. The target now depends on the very nodes from which we
 sample. In the following example, matching the low frequencies suffices
 because the remaining frequencies carry very little weight. We also
-show how large an empty arc must be to force the loss to diverge.
+show that a sufficiently long empty arc forces the loss to diverge.
 
 Fix $b>0$. For $j\ge 1$ put $d_j=D\exp(-j^b)$, choosing $D>0$ so
 that $\sum_{j\ge1}d_j^2=1/4$. Use the real feature vector
@@ -545,6 +545,23 @@ each Fourier coefficient has modulus at most two. Cauchy--Schwarz in
 \eqref{eq:gaussian-loss} bounds the loss below by a positive multiple
 of $N^2\exp(-2k^b)/k^5$, which tends to infinity.
 \end{proof}
+
+\section{Conclusion}\label{sec:conclusion}
+The five-point example shows that the largest gap alone cannot certify
+quadrature. Why, then, does the longest gap an adversary can create
+predict the sample size so accurately?
+
+The answer lies in the number of ways several gaps can interfere.
+Within a short window, rounding the long gaps inward leaves only a
+bounded number of patterns per location at fixed slack. The same
+probability estimate that rules out one large hole therefore controls
+the combined length of nearby long gaps. This control survives a small
+allowance of extra deletions in each bin. Even after those deletions,
+each window can choose its own grid rotations. Averaging over those
+rotations and then over window centres gives a positive margin. The freedom to choose which nodes to discard
+in this auxiliary step lets us cap the weights while giving every
+survivor of the original attack a positive share. Neither weight bound
+changes the leading sample size.
 
 \paragraph{The critical window.}
 When $M/L_k\to1$, does the probability of a nonnegative rule after
