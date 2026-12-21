@@ -1,0 +1,591 @@
+% paper-start
+\ReaderSymbol{paper-start}{k}
+  {Degree bound}{Positive integer}
+  {The quadrature must integrate all real trigonometric polynomials with frequencies from $-k$ to $k$.}
+  {}{paper-start}
+\ReaderSymbol{paper-start}{h}
+  {Erasure budget}{Nonnegative integer}
+  {Maximum number of sampled nodes that may be deleted after the sample is observed.}
+  {}{paper-start}
+\ReaderSymbol{paper-start}{o}
+  {Negligible term}{Asymptotic notation}
+  {The term divided by the indicated scale tends to zero.}
+  {}{paper-start}
+
+% sec:intro
+\ReaderSymbol{sec:intro}{t}
+  {Displacement}{Positive real}
+  {Distance in turns by which one node of the five-point rule is moved.}
+  {}{sec:intro}
+\ReaderSymbol{sec:intro}{\mathbb T}
+  {Unit circle}{Compact group}
+  {The quotient of the real line by the integers. One turn has length one.}
+  {}{sec:intro}
+\ReaderSymbol{sec:intro}{\mathbb R}
+  {Real numbers}{Field}
+  {Real scalars.}
+  {}{sec:intro}
+\ReaderSymbol{sec:intro}{\mathbb Z}
+  {Integers}{Additive group}
+  {Whole numbers, including zero and negative integers.}
+  {}{sec:intro}
+\ReaderSymbol{sec:intro}{\mu}
+  {Haar measure}{Probability measure}
+  {Uniform probability on the circle.}
+  {}{sec:intro}
+\ReaderSymbol{sec:intro}{e_j}
+  {Fourier mode}{Complex-valued function}
+  {The function $x\mapsto\exp(2\pi\mathrm{i}jx)$ on the circle.}
+  {}{sec:intro}
+\ReaderSymbol{sec:intro}{x}
+  {Argument}{Point on the circle}
+  {Variable measured modulo one turn.}
+  {}{sec:intro}
+\ReaderSymbol{sec:intro}{\pi}
+  {Circle constant}{Positive real}
+  {Half a turn in radians. A turn has $2\pi$ radians.}
+  {}{sec:intro}
+\ReaderSymbol{sec:intro}{\mathrm{i}}
+  {Imaginary unit}{Complex number}
+  {The imaginary unit used in the Fourier modes. Its square equals $-1$.}
+  {}{sec:intro}
+\ReaderSymbol{sec:intro}{j}
+  {Frequency}{Integer}
+  {The mode indexed by $j$ makes $j$ signed turns as the argument runs once around the circle.}
+  {}{sec:intro}
+\ReaderSymbol{sec:intro}{M}
+  {Sample size}{Positive integer}
+  {Number of independent uniform draws before any nodes are removed.}
+  {}{sec:intro}
+\ReaderSymbol{sec:intro}{x_1}
+  {First node}{Point on the circle}
+  {Location of the first original draw.}
+  {}{sec:intro}
+\ReaderSymbol{sec:intro}{x_M}
+  {Last node}{Point on the circle}
+  {Location of the last original draw.}
+  {}{sec:intro}
+\ReaderSymbol{sec:intro}{\mathcal T_k}
+  {Polynomial space}{Real vector space}
+  {Real trigonometric polynomials with frequencies from $-k$ to $k$.}
+  {}{sec:intro}
+\ReaderUse{sec:intro}{paper-start}{k}
+\ReaderUse{sec:intro}{paper-start}{h}
+\ReaderSymbol{sec:intro}{S}
+  {Survivors}{Set of indices}
+  {Indices left after the adversary removes at most $h$ nodes.}
+  {}{sec:intro}
+\ReaderSymbol{sec:intro}{i}
+  {Node index}{Integer}
+  {Labels an original draw, including when its weight is chosen after erasures.}
+  {}{sec:intro}
+\ReaderSymbol{sec:intro}{w_i}
+  {Quadrature weight}{Real number}
+  {Coefficient of the function value at surviving node $i$. One choice must work for every polynomial through degree $k$.}
+  {}{sec:intro}
+\ReaderSymbol{sec:intro}{f}
+  {Test polynomial}{Real trigonometric polynomial}
+  {A linear combination of the constant and the sine and cosine modes through frequency $k$.}
+  {}{sec:intro}
+\ReaderSymbol{sec:intro}{x_i}
+  {Sampled node}{Point on the circle}
+  {Location of draw $i$, in turns.}
+  {}{sec:intro}
+\ReaderSymbol{sec:intro}{a}
+  {Scaled erasure budget}{Extended nonnegative real}
+  {Limit of $h/\log k$ as $k$ tends to infinity.}
+  {}{sec:intro}
+\ReaderSymbol{sec:intro}{C}
+  {Threshold function}{Real-valued function}
+  {For a finite scaled erasure budget $a$, the threshold is $C(a)k\log k$. The function equals one at zero. For $a>0$ it satisfies $C(a)>a$ and $C(a)-a+a\log(a/C(a))=1$.}
+  {}{sec:intro}
+\ReaderSymbol{sec:intro}{L_k}
+  {Threshold scale}{Positive real}
+  {The leading sample size. It is $C(a)k\log k$ for finite $a$ and $kh$ when $h/\log k$ tends to infinity.}
+  {}{sec:intro}
+\ReaderSymbol{sec:intro}{s}
+  {Relative sample size}{Positive real}
+  {The limiting ratio $M/L_k$ of the original number of draws to the threshold scale.}
+  {}{sec:intro}
+\ReaderSymbol{sec:intro}{c}
+  {Lower weight constant}{Positive real}
+  {The lower bound on each surviving weight is $c/M$. The constant may depend on the sampling slack and erasure regime.}
+  {}{sec:intro}
+\ReaderSymbol{sec:intro}{B}
+  {Upper weight constant}{Positive real}
+  {The upper bound on each surviving weight is $B/M$. The constant may depend on the sampling slack and erasure regime.}
+  {}{sec:intro}
+\ReaderUse{sec:intro}{paper-start}{o}
+\ReaderSymbol{sec:intro}{n}
+  {Half the shifted degree}{Positive integer}
+  {The comparison with the covering radius uses odd degree $k=2n-1$.}
+  {}{sec:intro}
+\ReaderSymbol{sec:intro}{d\mu}
+  {Uniform integration}{Measure element}
+  {Integration with respect to the uniform probability measure on the circle.}
+  {}{sec:intro}
+
+% sec:lower
+\ReaderSymbol{sec:lower}{\ell}
+  {Arc length}{Real number}
+  {Length of the empty arc in turns. Its angular radius is $\pi\ell$ radians.}
+  {}{sec:lower}
+\ReaderUse{sec:lower}{sec:intro}{\pi}
+\ReaderUse{sec:lower}{sec:intro}{\mu}
+\ReaderUse{sec:lower}{sec:intro}{f}
+\ReaderUse{sec:lower}{paper-start}{k}
+\ReaderUse{sec:lower}{sec:intro}{\mathcal T_k}
+\ReaderSymbol{sec:lower}{b_r}
+  {Sine coefficients}{Real sequence}
+  {Entries proportional to $\sin((r+1)\pi/(k+1))$ for $0\le r<k$ and scaled to have sum of squares one. The two outside entries are zero.}
+  {}{sec:lower}
+\ReaderSymbol{sec:lower}{r}
+  {Coefficient index}{Integer}
+  {Indexes the sine coefficients from zero through $k-1$, with a zero extension at both ends.}
+  {}{sec:lower}
+\ReaderSymbol{sec:lower}{e_r}
+  {Fourier mode}{Complex-valued function}
+  {The function $x\mapsto\exp(2\pi\mathrm{i}rx)$ at frequency $r$.}
+  {}{sec:lower}
+\ReaderSymbol{sec:lower}{\xi}
+  {Excess length}{Positive real}
+  {Controls how much longer the empty arc is than the critical length $1/(k+1)$.}
+  {}{sec:lower}
+\ReaderSymbol{sec:lower}{J}
+  {Number of bins}{Positive integer}
+  {Number of equal arcs in the partition used to find a bin that can be emptied.}
+  {}{sec:lower}
+\ReaderUse{sec:lower}{paper-start}{h}
+\ReaderUse{sec:lower}{sec:intro}{a}
+\ReaderUse{sec:lower}{sec:intro}{s}
+\ReaderSymbol{sec:lower}{d}
+  {Mean count multiplier}{Positive real}
+  {The ratio of the expected count per bin to $\log k$ tends to $d=sC(a)(1+\xi)$.}
+  {}{sec:lower}
+\ReaderUse{sec:lower}{sec:intro}{C}
+\ReaderSymbol{sec:lower}{X}
+  {Bin occupancy}{Random integer}
+  {Number of original sampled points in one fixed bin of the partition.}
+  {}{sec:lower}
+\ReaderUse{sec:lower}{sec:intro}{M}
+\ReaderSymbol{sec:lower}{\Pr}
+  {Probability}{Probability measure}
+  {Probability under the joint law of the independent uniform nodes.}
+  {}{sec:lower}
+\ReaderUse{sec:lower}{paper-start}{o}
+\ReaderSymbol{sec:lower}{O}
+  {Order bound}{Asymptotic notation}
+  {The absolute value is at most a constant times the indicated scale for all sufficiently large indices.}
+  {}{sec:lower}
+\ReaderSymbol{sec:lower}{x}
+  {Observed count}{Nonnegative integer}
+  {Value of the count $X$ in the first bin when conditioning the count in another bin.}
+  {}{sec:lower}
+\ReaderSymbol{sec:lower}{b_{r-1}}
+  {Preceding coefficient}{Real number}
+  {The sine coefficient immediately before $b_r$. At $r=0$ the zero extension gives $b_{-1}=0$.}
+  {}{sec:lower}
+\ReaderSymbol{sec:lower}{b_{r+1}}
+  {Following coefficient}{Real number}
+  {The sine coefficient immediately after $b_r$. At $r=k-1$ the zero extension gives $b_k=0$.}
+  {}{sec:lower}
+\ReaderSymbol{sec:lower}{b_{-1}}
+  {Left endpoint value}{Real number}
+  {Zero value assigned just before the first sine coefficient for the recurrence.}
+  {}{sec:lower}
+\ReaderSymbol{sec:lower}{b_k}
+  {Right endpoint value}{Real number}
+  {Zero value assigned just after the last sine coefficient for the recurrence.}
+  {}{sec:lower}
+
+% proof-lem:sign
+\ReaderUse{proof-lem:sign}{sec:intro}{x}
+
+% sec:local
+\ReaderSymbol{sec:local}{q}
+  {Grid size}{Positive integer}
+  {Number of equal cells around the circle, or equivalently the number of nodes on the regular grid. In the local margin argument $q=k+\lfloor\eta k\rfloor$.}
+  {}{sec:local}
+\ReaderUse{sec:local}{paper-start}{k}
+\ReaderUse{sec:local}{sec:intro}{f}
+\ReaderUse{sec:local}{sec:intro}{\mathcal T_k}
+\ReaderSymbol{sec:local}{\ell}
+  {Kernel order}{Positive integer}
+  {Order of the Fejér kernel, whose degree is one less than this order. In the localization step $\ell=q-k$.}
+  {}{sec:local}
+\ReaderSymbol{sec:local}{F_\ell}
+  {Fejér kernel}{Trigonometric polynomial}
+  {Nonnegative kernel of integral one and degree $\ell-1$. Its translate concentrates the integral near a chosen point.}
+  {}{sec:local}
+\ReaderUse{sec:local}{sec:intro}{x}
+\ReaderUse{sec:local}{sec:intro}{j}
+\ReaderUse{sec:local}{sec:intro}{e_j}
+\ReaderUse{sec:local}{sec:intro}{\pi}
+\ReaderSymbol{sec:local}{L^2}
+  {Square-integrable functions}{Function space}
+  {Functions whose squared absolute values have finite integral under the uniform probability measure.}
+  {}{sec:local}
+\ReaderSymbol{sec:local}{F_{2k}}
+  {Kernel of twice the order}{Trigonometric polynomial}
+  {Fejér kernel of degree $2k-1$. Twice this kernel minus $F_k$ reproduces all frequencies through $k$ by convolution.}
+  {}{sec:local}
+\ReaderSymbol{sec:local}{F_k}
+  {Kernel of order k}{Trigonometric polynomial}
+  {Nonnegative Fejér kernel of integral one and degree $k-1$.}
+  {}{sec:local}
+\ReaderSymbol{sec:local}{\sigma}
+  {Retained fraction}{Real number between zero and one}
+  {Lower bound on the fraction of each cell kept for the restriction estimate. In the margin argument the retained points lie on allowed grids.}
+  {}{sec:local}
+\ReaderSymbol{sec:local}{E}
+  {Observation set}{Measurable subset}
+  {Subset of the circle occupying at least a fraction $\sigma$ of every cell in the partition.}
+  {}{sec:local}
+\ReaderSymbol{sec:local}{F}
+  {Polynomial for restriction}{Trigonometric polynomial}
+  {A polynomial of degree strictly less than $q$. The restriction estimate controls its integral norm by the part seen on $E$.}
+  {}{sec:local}
+\ReaderSymbol{sec:local}{\mathcal T_{q-1}}
+  {Restriction space}{Real vector space}
+  {Real trigonometric polynomials of degree less than $q$.}
+  {}{sec:local}
+\ReaderUse{sec:local}{sec:intro}{\mu}
+\ReaderSymbol{sec:local}{d_\sigma}
+  {Restriction constant}{Positive real}
+  {Lower bound on the fraction of the integral of $\lvert F\rvert$ that remains on the set $E$. It depends only on $\sigma$.}
+  {}{sec:local}
+\ReaderSymbol{sec:local}{P}
+  {Algebraic polynomial}{Polynomial}
+  {A polynomial of degree less than $m$ on the unit interval. The proof applies this bound to a Taylor polynomial after rescaling.}
+  {}{sec:local}
+\ReaderSymbol{sec:local}{m}
+  {Approximation order}{Positive integer}
+  {Number of interpolation nodes. The approximating Taylor polynomial has degree at most $m-1$.}
+  {}{sec:local}
+\ReaderSymbol{sec:local}{A}
+  {Interpolation set}{Measurable subset}
+  {Part of the unit interval on which the polynomial is observed. Its length is at least $\sigma$.}
+  {}{sec:local}
+\ReaderSymbol{sec:local}{H}
+  {Interpolation constant}{Positive real}
+  {Absolute constant in the bound comparing a polynomial on the whole interval with its integral on the observation set.}
+  {}{sec:local}
+\ReaderSymbol{sec:local}{\eta}
+  {Grid slack}{Real number strictly between zero and one}
+  {With $0<\eta<1$, the grid has $\lfloor\eta k\rfloor$ more points than the target degree $k$.}
+  {}{sec:local}
+\ReaderSymbol{sec:local}{R}
+  {Window parameter}{Positive real}
+  {The window centered at a point of the circle has radius $R/k$.}
+  {}{sec:local}
+\ReaderSymbol{sec:local}{\delta}
+  {Gap parameter}{Positive real}
+  {A gap is long when its length exceeds $\delta/k$.}
+  {}{sec:local}
+\ReaderSymbol{sec:local}{\gamma}
+  {Integral margin}{Positive real}
+  {Every test polynomial nonnegative at the remaining nodes has uniform integral at least $\gamma$ times its integral norm.}
+  {}{sec:local}
+\ReaderSymbol{sec:local}{y}
+  {Window center}{Point on the circle}
+  {Center of the window where the grid avoids the long gaps.}
+  {}{sec:local}
+\ReaderSymbol{sec:local}{g_y}
+  {Localized polynomial}{Trigonometric polynomial}
+  {Product of the test polynomial with the Fejér kernel centered at $y$. It has degree less than $q$.}
+  {}{sec:local}
+\ReaderSymbol{sec:local}{E_y}
+  {Allowed grids}{Subset of the circle}
+  {Union of the rotations of the regular grid that avoid the long gaps inside the window centered at $y$.}
+  {}{sec:local}
+\ReaderSymbol{sec:local}{p_y}
+  {Allowed fraction}{Probability}
+  {Measure of $E_y$, equal to the fraction of offsets allowed for the window centered at $y$.}
+  {}{sec:local}
+\ReaderSymbol{sec:local}{(g_y)_-}
+  {Negative part}{Nonnegative function}
+  {At each point this equals $\max(-g_y,0)$. It measures the contribution that can reduce the integral.}
+  {}{sec:local}
+\ReaderSymbol{sec:local}{z}
+  {Distance from the center}{Nonnegative real}
+  {Shorter distance in turns from the argument to the center of the window.}
+  {}{sec:local}
+\ReaderUse{sec:local}{sec:intro}{d\mu}
+
+% lem:restriction
+\ReaderSymbol{lem:restriction}{j}
+  {Cell index}{Integer}
+  {Labels a cell with endpoints $j/q$ and $(j+1)/q$.}
+  {}{lem:restriction}
+
+% proof-lem:restriction
+\ReaderSymbol{proof-lem:restriction}{j}
+  {Predecessors}{Nonnegative integer}
+  {Number of chosen interpolation nodes strictly to the left of the node under consideration.}
+  {}{proof-lem:restriction}
+
+% sec:reserve
+\ReaderUse{sec:reserve}{paper-start}{k}
+\ReaderSymbol{sec:reserve}{m}
+  {Expected bin count}{Positive real}
+  {The mean number $M/k$ of original draws in a bin of length $1/k$.}
+  {}{sec:reserve}
+\ReaderUse{sec:reserve}{sec:intro}{M}
+\ReaderSymbol{sec:reserve}{D}
+  {Bin count bound}{Positive real}
+  {Every original bin count is at most this constant times the expected count $M/k$.}
+  {}{sec:reserve}
+\ReaderSymbol{sec:reserve}{\tau}
+  {Local slack}{Positive real}
+  {Fraction of the expected bin count reserved for a second round of deletions.}
+  {}{sec:reserve}
+\ReaderUse{sec:reserve}{sec:local}{\gamma}
+\ReaderUse{sec:reserve}{sec:intro}{s}
+\ReaderUse{sec:reserve}{sec:intro}{a}
+\ReaderUse{sec:reserve}{paper-start}{h}
+\ReaderSymbol{sec:reserve}{u}
+  {Local deletion budget}{Nonnegative integer}
+  {Number of extra nodes that can be removed from each bin after the initial erasures.}
+  {}{sec:reserve}
+\ReaderUse{sec:reserve}{sec:intro}{f}
+\ReaderUse{sec:reserve}{sec:intro}{\mathcal T_k}
+\ReaderUse{sec:reserve}{sec:intro}{\mu}
+\ReaderSymbol{sec:reserve}{r}
+  {Length parameter}{Positive real}
+  {The rounded union must have length at least $r/k$. The proof chooses $r$ slightly below one.}
+  {}{sec:reserve}
+\ReaderSymbol{sec:reserve}{\tau'}
+  {Local count reserve}{Nonnegative real}
+  {The term $\tau'm$ bounds all extra deletions in a window. A small positive value is chosen after checking the decay rate at zero.}
+  {}{sec:reserve}
+\ReaderUse{sec:reserve}{sec:lower}{\Pr}
+\ReaderSymbol{sec:reserve}{\operatorname{Bin}}
+  {Binomial count}{Random variable}
+  {Number of successes in the specified number of independent trials with the given success probability.}
+  {}{sec:reserve}
+\ReaderUse{sec:reserve}{paper-start}{o}
+\ReaderSymbol{sec:reserve}{\lambda}
+  {Expected count}{Positive real}
+  {Mean $rm$ of a binomial count for $M$ draws and success probability $r/k$.}
+  {}{sec:reserve}
+\ReaderSymbol{sec:reserve}{v}
+  {Count cutoff}{Positive real}
+  {Total allowance $h+\tau'm$ for deletions within one window. It lies below the mean $\lambda$ for sufficiently large $k$.}
+  {}{sec:reserve}
+\ReaderUse{sec:reserve}{sec:intro}{C}
+\ReaderUse{sec:reserve}{sec:local}{\eta}
+\ReaderUse{sec:reserve}{sec:local}{\sigma}
+\ReaderUse{sec:reserve}{sec:local}{R}
+\ReaderUse{sec:reserve}{sec:local}{\delta}
+\ReaderUse{sec:reserve}{sec:local}{q}
+\ReaderSymbol{sec:reserve}{\rho}
+  {Rounding parameter}{Positive real}
+  {Sets the maximum mesh spacing $\rho/k$ for rounding intervals inward.}
+  {}{sec:reserve}
+\ReaderUse{sec:reserve}{sec:lower}{O}
+
+% sec:weights
+\ReaderSymbol{sec:weights}{T}
+  {Target}{Linear functional}
+  {Positive functional with $T1=1$ whose values on the test space are close to those of the uniform integral.}
+  {}{sec:weights}
+\ReaderUse{sec:weights}{sec:intro}{\mathcal T_k}
+\ReaderUse{sec:weights}{sec:intro}{f}
+\ReaderUse{sec:weights}{sec:intro}{\mu}
+\ReaderSymbol{sec:weights}{\varepsilon}
+  {Perturbation bound}{Positive real}
+  {The allowed error of the target functional on a polynomial is at most $\varepsilon$ times its integral norm.}
+  {}{sec:weights}
+\ReaderUse{sec:weights}{sec:intro}{S}
+\ReaderUse{sec:weights}{sec:intro}{c}
+\ReaderUse{sec:weights}{sec:intro}{M}
+\ReaderUse{sec:weights}{sec:intro}{B}
+\ReaderSymbol{sec:weights}{P_S}
+  {Survivor average}{Linear functional}
+  {Sum of the values at surviving nodes divided by the original number of draws $M$.}
+  {}{sec:weights}
+\ReaderUse{sec:weights}{sec:intro}{i}
+\ReaderUse{sec:weights}{sec:intro}{x_i}
+\ReaderUse{sec:weights}{sec:reserve}{D}
+\ReaderUse{sec:weights}{paper-start}{k}
+\ReaderUse{sec:weights}{sec:intro}{\pi}
+\ReaderSymbol{sec:weights}{\kappa}
+  {Perturbation bound}{Positive real}
+  {Bounds the difference between the residual functional and the uniform integral on polynomials of unit integral norm.}
+  {}{sec:weights}
+\ReaderUse{sec:weights}{sec:local}{\gamma}
+\ReaderSymbol{sec:weights}{L}
+  {Residual target}{Linear functional}
+  {The target after setting aside a weight $c/M$ at each survivor. The residual stays fixed throughout the extra deletions.}
+  {}{sec:weights}
+\ReaderSymbol{sec:weights}{D'}
+  {Bin mass constant}{Positive real}
+  {A nonnegative representation of the residual places at most $D'/k$ in each bin, where $D'=\pi^2(1+\kappa)/4$.}
+  {}{sec:weights}
+\ReaderUse{sec:weights}{sec:local}{F_k}
+\ReaderSymbol{sec:weights}{z}
+  {Distance from the bin center}{Nonnegative real}
+  {Shorter distance in turns from a point of the bin to its center.}
+  {}{sec:weights}
+\ReaderSymbol{sec:weights}{b_i}
+  {Price}{Nonnegative real}
+  {Arbitrary price per unit of weight assigned to survivor $i$. The proof removes the most expensive nodes in each bin.}
+  {}{sec:weights}
+\ReaderUse{sec:weights}{sec:reserve}{u}
+\ReaderUse{sec:weights}{sec:reserve}{\tau}
+\ReaderSymbol{sec:weights}{W}
+  {Representations of the residual}{Compact convex set}
+  {Nonnegative weight vectors on the survivors whose weighted evaluations agree with $L$ on every test polynomial.}
+  {}{sec:weights}
+\ReaderUse{sec:weights}{sec:intro}{s}
+
+% sec:application
+\ReaderSymbol{sec:application}{b}
+  {Decay exponent}{Positive real}
+  {Controls how quickly the Fourier coefficients decrease with frequency.}
+  {}{sec:application}
+\ReaderSymbol{sec:application}{j}
+  {Frequency index}{Integer}
+  {Indexes the positive frequencies in the feature map and both signs of the frequency in the empirical moment bound.}
+  {}{sec:application}
+\ReaderSymbol{sec:application}{d_j}
+  {Amplitude}{Positive real}
+  {The factor $D\exp(-j^b)$ multiplying the pair of sine and cosine coordinates of frequency $j$.}
+  {}{sec:application}
+\ReaderSymbol{sec:application}{D}
+  {Amplitude scale}{Positive real}
+  {Normalizing constant chosen so that $\sum_{j\ge1}d_j^2=1/4$.}
+  {}{sec:application}
+\ReaderSymbol{sec:application}{v}
+  {Feature map}{Vector-valued function}
+  {Sends a point of the circle to the constant coordinate and its weighted pairs of sine and cosine coordinates.}
+  {}{sec:application}
+\ReaderUse{sec:application}{sec:intro}{x}
+\ReaderUse{sec:application}{sec:intro}{\pi}
+\ReaderSymbol{sec:application}{d_1}
+  {First amplitude}{Positive real}
+  {Common coefficient of the sine and cosine at frequency one.}
+  {}{sec:application}
+\ReaderSymbol{sec:application}{d_2}
+  {Second amplitude}{Positive real}
+  {Common coefficient of the sine and cosine at frequency two.}
+  {}{sec:application}
+\ReaderSymbol{sec:application}{\theta}
+  {Parameter}{Random sequence}
+  {Sequence of real coordinates with independent standard normal priors.}
+  {}{sec:application}
+\ReaderSymbol{sec:application}{X_1}
+  {First observation}{Random point}
+  {The first uniform point in the full dataset.}
+  {}{sec:application}
+\ReaderSymbol{sec:application}{X_N}
+  {Last observation}{Random point}
+  {The last of the $N$ uniform points in the full dataset.}
+  {}{sec:application}
+\ReaderUse{sec:application}{sec:intro}{\mu}
+\ReaderSymbol{sec:application}{\Pi}
+  {Full posterior}{Probability measure}
+  {Gaussian law after weighting the prior by the exponential of the sum of all the log potentials.}
+  {}{sec:application}
+\ReaderSymbol{sec:application}{\Pi_w}
+  {Weighted posterior}{Probability measure}
+  {Posterior using the surviving log potentials multiplied by their nonnegative weights.}
+  {}{sec:application}
+\ReaderSymbol{sec:application}{w_i}
+  {Coreset weight}{Nonnegative real}
+  {Multiplier of a surviving log potential. The construction rescales probability weights by the full data size $N$.}
+  {}{sec:application}
+\ReaderSymbol{sec:application}{I}
+  {Surviving indices}{Index set}
+  {Selected indices remaining after the allowed erasures.}
+  {}{sec:application}
+\ReaderSymbol{sec:application}{u}
+  {Full feature sum}{Vector}
+  {The sum of the feature vectors of all observations.}
+  {}{sec:application}
+\ReaderSymbol{sec:application}{i}
+  {Data index}{Integer}
+  {Identifies one of the $N$ observations in the full sample.}
+  {}{sec:application}
+\ReaderSymbol{sec:application}{N}
+  {Data size}{Positive integer}
+  {Number of observations in the full dataset.}
+  {}{sec:application}
+\ReaderSymbol{sec:application}{X_i}
+  {Observation}{Random point}
+  {The $i$th independent uniform draw in the full dataset.}
+  {}{sec:application}
+\ReaderSymbol{sec:application}{\mathrm{KL}}
+  {Kullback–Leibler divergence}{Nonnegative real}
+  {Expected log density ratio under the first measure. The weighted posterior comes first and the full posterior second.}
+  {}{sec:application}
+\ReaderSymbol{sec:application}{K}
+  {Fourier scale}{Positive integer}
+  {The integer part of $(\log N)^{1/b}$. At this scale spectral decay balances the number of observations.}
+  {}{sec:application}
+\ReaderSymbol{sec:application}{M}
+  {Number of draws}{Positive integer}
+  {Number sampled before erasures. For the posterior example the draws are indices sampled with replacement.}
+  {}{sec:application}
+\ReaderSymbol{sec:application}{h}
+  {Erasure budget}{Nonnegative integer}
+  {Maximum number of distinct sampled indices the adversary may delete while leaving the full target unchanged.}
+  {}{sec:application}
+\ReaderSymbol{sec:application}{a}
+  {Scaled erasure budget}{Extended nonnegative real}
+  {Limit of $h/\log K$ as the data size tends to infinity.}
+  {}{sec:application}
+\ReaderSymbol{sec:application}{L_K}
+  {Sample threshold}{Positive real}
+  {The quadrature threshold evaluated at the reference degree $K$.}
+  {}{sec:application}
+\ReaderSymbol{sec:application}{s}
+  {Relative sample size}{Positive real}
+  {Limiting ratio of the number of sampled indices to $L_K$.}
+  {}{sec:application}
+\ReaderSymbol{sec:application}{c}
+  {Lower weight constant}{Positive real}
+  {In the successful regime each survivor can be given weight at least $cN/M$.}
+  {}{sec:application}
+\ReaderSymbol{sec:application}{B}
+  {Upper weight constant}{Positive real}
+  {In the successful regime each survivor can be given weight at most $BN/M$.}
+  {}{sec:application}
+\ReaderUse{sec:application}{paper-start}{o}
+\ReaderSymbol{sec:application}{\mu_N}
+  {Empirical measure}{Probability measure}
+  {Each of the $N$ observations contributes mass $1/N$ at its location on the circle.}
+  {}{sec:application}
+\ReaderUse{sec:application}{sec:intro}{f}
+\ReaderUse{sec:application}{sec:intro}{\mathcal T_k}
+\ReaderUse{sec:application}{paper-start}{k}
+\ReaderSymbol{sec:application}{H_k}
+  {Empirical moment error}{Nonnegative real}
+  {Sum of the absolute empirical Fourier coefficients over nonzero frequencies through degree $k$.}
+  {}{sec:application}
+\ReaderUse{sec:application}{sec:intro}{e_j}
+\ReaderSymbol{sec:application}{\mathbb E}
+  {Expectation}{Linear functional}
+  {Average over the randomness of the full sample in the bound on $H_k$.}
+  {}{sec:application}
+\ReaderSymbol{sec:application}{A}
+  {Cutoff adjustment}{Positive real}
+  {Multiplier of $\log\log N$ in the frequency cutoffs.}
+  {}{sec:application}
+\ReaderUse{sec:application}{sec:intro}{L_k}
+\ReaderUse{sec:application}{sec:weights}{\varepsilon}
+\ReaderSymbol{sec:application}{O_b}
+  {Order bound}{Asymptotic notation}
+  {The implied upper bound may depend on the fixed decay exponent $b$.}
+  {}{sec:application}
+\ReaderUse{sec:application}{sec:lower}{\xi}
+
+% proof-cor:fourier
+\ReaderSymbol{proof-cor:fourier}{x}
+  {Integration variable}{Positive real}
+  {Continuous argument used to compare the spectral tail to an integral.}
+  {}{proof-cor:fourier}
+\ReaderSymbol{proof-cor:fourier}{k}
+  {Frequency cutoff}{Positive integer}
+  {Degree used for moment matching above the threshold or for the sign test below it. Both cutoffs are asymptotic to $K$.}
+  {}{proof-cor:fourier}

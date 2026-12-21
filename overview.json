@@ -1,0 +1,15 @@
+{
+  "context": "How many uniform draws suffice for exact integration after an adversary removes points? Spacing laws predict when an arc can be emptied, but even five well-spaced points can fail to integrate degree three. The same leading threshold nevertheless suffices for random nodes, with comparable weights on every survivor.",
+  "results": [
+    ["thm:main", "Fixed fractional slack above or below the threshold"],
+    ["prop:holes", "One deletion that prevents every nonnegative rule"],
+    ["lem:margin", "Why local control of long gaps suffices"],
+    ["lem:reserve", "Extra deletions in each bin"],
+    ["prop:weights", "Uniform weight bounds for nearby targets"],
+    ["cor:fourier", "A Gaussian posterior with rapidly decaying Fourier coefficients"]
+  ],
+  "matters": [
+    "Allowing any fixed number of erasures leaves the leading sample size unchanged.",
+    "In the [two windows](result:lem:margin), each row leaves four tenths of a grid spacing available. Compare the rows vertically. Every offset is forbidden in at least one window, so a single rotation cannot serve both."
+  ]
+}

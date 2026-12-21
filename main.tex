@@ -1,0 +1,558 @@
+\pdftrailerid{}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{tikz,float}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\hypersetup{pdfsubject={Positive trigonometric quadrature on random nodes},
+pdfkeywords={positive quadrature, random spacings, trigonometric polynomials, erasures}}
+\setlength{\emergencystretch}{2em}
+\numberwithin{equation}{section}
+\AddToHook{env/thebibliography/begin}{\small}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\input{reader-annotations}
+\title{Sharp Thresholds for Positive Quadrature on the Circle After Random Sampling and Adversarial Erasures}
+\author{Tavis Rudd}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+How many independent uniform points on the circle suffice to integrate
+all trigonometric polynomials of degree at most $k$ exactly, even if an
+adversary can erase $h$ points after seeing the sample? We prove that
+the leading threshold is the classical spacing threshold for preventing
+an empty arc longer than $1/(k+1)$ after erasures. It is $k\log k$
+when $h=o(\log k)$ and $kh$ when $h/\log k$ tends to infinity.
+Both conclusions below hold with probability tending to one.
+A fixed fraction above the threshold, after every allowed deletion
+all surviving points can receive weights comparable to the reciprocal
+of the original sample size. A fixed fraction below it, some deletion
+defeats every nonnegative rule. A largest gap alone cannot certify
+exactness. We control the combined length of long gaps in short arcs
+and rotate a regular grid separately in each arc.
+\end{abstract}
+
+\section{When do the surviving nodes suffice?}\label{sec:intro}
+\ReaderFocus{thm:main}
+Five equally spaced points on a circle integrate every mode through
+degree three with equal weights. Move just the point at zero by $t$
+turns, where $0<t<1/20$. The largest gap is still less than a quarter
+turn. Can we repair the rule by changing the weights?
+
+Write $\mathbb T=\mathbb R/\mathbb Z$ for the circle in turns and $\mu$
+for uniform probability. Put $e_j(x)=\exp(2\pi \mathrm{i} jx)$ for integer $j$,
+where $\mathrm{i}^2=-1$. The polynomial
+\[
+ (\cos(2\pi x)-\cos(2\pi t))\sum_{j=-2}^2 e_j(x)
+\]
+vanishes at all five new nodes. The first factor vanishes at the moved
+point and the geometric sum vanishes at the other four. Yet the constant
+coefficient is $1-\cos(2\pi t)>0$. Even signed weights fail.
+The original rule works because each nonconstant mode through degree
+three sums to zero on the grid.
+
+Now take $M$ independent uniform nodes $x_1,\ldots,x_M$. Let
+$\mathcal T_k$ denote the real trigonometric polynomials with frequencies
+$|j|\le k$. An adversary deletes at most $h$ indices, leaving a set $S$.
+We ask for one vector of weights on $S$ such that
+\begin{equation}\label{eq:rule}
+ \sum_{i\in S} w_i f(x_i)=\mu f
+ \qquad(f\in\mathcal T_k),\qquad \mu f=\int_{\mathbb T}f\,d\mu .
+\end{equation}
+The constant fixes the mass at one. Together with the sines and cosines
+this gives $2k+1$ real linear constraints. We can choose the weights
+after seeing $S$.
+
+Let $k$ tend to infinity and let the nonnegative integers $h$ satisfy
+$h/\log k\to a\in[0,\infty]$. All logarithms are natural.
+For finite $a$ define $C(0)=1$ and, for $a>0$, take the unique solution
+\[
+ C(a)-a+a\log(a/C(a))=1,\qquad C(a)>a .
+\]
+The left side increases from zero to infinity as the unknown runs
+from $a$ to infinity. Set
+\begin{equation}\label{eq:scale}
+ L_k=\begin{cases}
+ C(a)k\log k & a<\infty,\\
+ kh & a=\infty .
+ \end{cases}
+\end{equation}
+
+\begin{theorem}[Quadrature after erasures]\label{thm:main}
+Suppose $M/L_k\to s$ for a fixed $0<s<\infty$.
+Each conclusion holds with probability tending to one in its stated regime.
+
+If $s>1$, every deletion of at most $h$ indices admits a solution of
+\eqref{eq:rule} with
+\[
+ c/M\le w_i\le B/M\qquad(i\in S)
+\]
+for constants $0<c<B$ depending only on $s$ and $a$.
+
+If $s<1$, there is a deletion of at most $h$ indices for which
+\eqref{eq:rule} has no nonnegative solution.
+\end{theorem}
+\uses{prop:holes,lem:reserve,prop:weights}
+
+Thus the ability to erase $o(\log k)$ points imposes no leading
+penalty in sample size. When $h/\log k\to\infty$, the leading cost
+per erasure is $k$ draws.
+
+\paragraph{Relation to earlier results.}
+The constants in \eqref{eq:scale} come from maximal spacings.
+See Deheuvels and Devroye \cite[Theorem 1]{DD} and the interval
+coverage laws of Penrose \cite[Proposition 4.9]{Penrose}.
+Here a spacing spanning $h+1$ successive gaps can be emptied by
+deleting its $h$ interior nodes. We give the probability estimates on
+the circle because the upper bound needs several gaps at once.
+
+For degree $2n-1$, the covering radius bound $1/(4n)$ attributed to
+Reimer and Yudin by Kunis \cite[Remark 3.4(i)]{Kunis} corresponds
+to a whole gap of at most $1/(2n)$. This is $1/(k+1)$ for $k=2n-1$.
+The five nodes show why the converse needs more information.
+Positive quadrature under a sufficiently fine mesh condition has
+a precedent in Filbir and Mhaskar \cite[Theorem 5.5]{FM}.
+For random nodes, Neumayer, Sch\"afer and Ullrich
+\cite[Theorem 1.1]{NSU} already give order $k\log k$ without
+erasures in this setting, with a prescribed factor of three between
+weight bounds. Here we determine the leading sample size under
+erasures and allow the weight bounds to depend on the slack.
+
+\paragraph{How the two bounds meet.}
+Below the threshold we find one arc the adversary can empty.
+Above it we budget for all long gaps near any one point. Rounding
+inward leaves only linearly many patterns to check, just as for a
+single gap. A regular
+grid can miss those gaps for a positive fraction of its rotations.
+We show that those rotations still see enough of a localized polynomial
+to force a positive integral. A small reserve of extra erasures then
+lets us control the largest weight.
+
+\section{What an empty arc rules out}\label{sec:lower}
+\ReaderPartOf{thm:main}
+Measure arc lengths in turns, so the angular radius of an arc of
+length $\ell$ is $\pi\ell$ radians. Write $\|f\|_1=\mu |f|$.
+
+\begin{lemma}[Sign test]\label{lem:sign}
+If an open arc of length $\ell>1/(k+1)$ contains no surviving node,
+some $f\in\mathcal T_k$ is nonpositive on the survivors and satisfies
+\[
+ \|f\|_1\le 2,\qquad
+ \mu f=\cos(\pi/(k+1))-\cos(\pi\ell)>0 .
+\]
+\end{lemma}
+\begin{proof}
+Rotate the centre to zero. Choose $b_r$ proportional to
+$\sin((r+1)\pi/(k+1))$ for $0\le r<k$, normalized by
+$\sum_{r=0}^{k-1}b_r^2=1$. Put
+\[
+ f(x)=(\cos(2\pi x)-\cos(\pi\ell))
+       \left|\sum_{r=0}^{k-1}b_r e_r(x)\right|^2 .
+\]
+The first factor gives the sign. The square has integral one,
+which gives the norm bound. Its integral against the cosine is
+$\sum_{r=0}^{k-2}b_rb_{r+1}$. To evaluate this sum, extend by
+$b_{-1}=b_k=0$, multiply the recurrence
+$b_{r-1}+b_{r+1}=2\cos(\pi/(k+1))b_r$ by $b_r$ and sum.
+\end{proof}
+
+\begin{proposition}[An arc the adversary can empty]\label{prop:holes}
+In the lower regime of Theorem~\ref{thm:main}, with probability
+tending to one some deletion leaves an empty arc of length
+$(1+\xi)/(k+1)$ for a fixed $\xi>0$. Hence nonnegative quadrature fails.
+\end{proposition}
+\begin{proof}
+\uses{lem:sign}
+Partition the circle into $J=\lfloor(k+1)/(1+\xi)\rfloor$ equal
+half-open bins. We need one count at most $h$. For $a=\infty$ choose
+$s(1+\xi)<1$. The average count is then less than $h$ for large $k$.
+
+For finite $a$, choose $\xi>0$ so that $d=sC(a)(1+\xi)<C(a)$
+and $d\ne a$. The count $X$ in one bin has binomial law with mean
+$M/J\sim d\log k$. If $d<a$, the variance is at most the mean and
+this bin suffices with probability tending to one. If $d>a$, even
+the single mass at $h$ is large enough. Indeed
+\begin{align*}
+ \log\Pr(X=h)
+ &= -M/J+h\log(M/J)-\log(h!)+o(1)\\
+ &= -(d-a+a\log(a/d)+o(1))\log k .
+\end{align*}
+The first error is $O(h^2/M+M/J^2+h/J)$ by expansion of the binomial
+mass. The second line uses Stirling's formula with $0\log 0=0$.
+The rate is less than one, so the expected number of bins with count
+at most $h$ diverges.
+
+Their indicators have pairwise nonpositive covariance. Given $X=x$,
+another count has binomial law with $M-x$ trials and probability
+$1/(J-1)$. Its chance of being at most $h$ increases with $x$,
+whereas the indicator of $x\le h$ decreases. Thus the variance of the
+number of eligible bins is at most its mean. With probability tending
+to one we can empty such a bin. Lemma~\ref{lem:sign} now contradicts
+\eqref{eq:rule} for any nonnegative weights.
+\end{proof}
+
+\section{A different rotation in each window}\label{sec:local}
+\ReaderPartOf{thm:main}
+A grid of $q>k$ equally spaced points integrates $f\in\mathcal T_k$
+exactly at every rotation. We will discard some rotations to avoid
+long gaps. We first show that the remaining rotations capture a
+fixed share of the integral of $|f|$.
+
+For any positive integer $\ell$ write
+\[
+ F_\ell(x)=\ell^{-1}\left|\sum_{j=0}^{\ell-1}e_j(x)\right|^2
+\]
+for the Fej\'er kernel. It is nonnegative with integral one. We use
+\begin{equation}\label{eq:derivative}
+ \|f'\|_1\le 20\pi k\|f\|_1\qquad (f\in\mathcal T_k).
+\end{equation}
+Indeed the sum in the kernel has $L^2$ norm $\sqrt\ell$ and its
+derivative has norm at most $2\pi\ell\sqrt\ell$ by orthogonality.
+Cauchy--Schwarz gives $\|F_\ell'\|_1\le4\pi\ell$.
+The coefficients of $F_\ell$ are $\max(1-|j|/\ell,0)$, so
+convolution with $2F_{2k}-F_k$ reproduces $f$. Differentiate the
+kernel to obtain \eqref{eq:derivative}.
+
+\begin{lemma}[Restriction to part of each cell]\label{lem:restriction}
+Let $0<\sigma<1$. Suppose a measurable set $E$ occupies at least a
+fraction $\sigma$ of each cell $[j/q,(j+1)/q)$ for $0\le j<q$.
+For $F\in\mathcal T_{q-1}$,
+\[
+ \int_E |F|\,d\mu\ge d_\sigma\|F\|_1
+\]
+with $d_\sigma>0$ independent of the positive integer $q$.
+\end{lemma}
+\begin{proof}
+For $q=1$ the assertion follows by integrating a constant.
+For larger $q$, first let $P$ be an ordinary polynomial of degree less than $m$ on
+$[0,1]$, and $A$ a subset of measure at least $\sigma$. On a subset
+of $A$ of measure at least $\sigma/2$ we have
+$|P|\le(2/\sigma)\int_A |P|$. Choose $m$ points there separated by
+$\sigma/(4m)$. Each choice excludes length at most $\sigma/(2m)$.
+For the point with $j$ predecessors in sorted order the product of
+distances to the others is at least
+$(\sigma/(4m))^{m-1}j!(m-1-j)!$. Lagrange interpolation gives
+\[
+ \sup |P|\le \frac2\sigma
+ \left(\frac{4m}{\sigma}\right)^{m-1}
+ \frac{2^{m-1}}{(m-1)!}\int_A |P|
+ \le (H/\sigma)^m\int_A |P|
+\]
+for an absolute constant $H$.
+
+On each cell take the Taylor polynomial of $F$ at the left endpoint
+through order $m-1$. The integral remainder, integrated over the
+cell and summed over cells, costs at most
+\[
+ \frac{q^{-m}}{m!}\|F^{(m)}\|_1
+ \le \frac{(20\pi)^m}{m!}\|F\|_1
+\]
+by \eqref{eq:derivative}. Apply the rescaled polynomial estimate
+on each cell and sum. The two replacements of $F$ by its polynomial
+cost at most $1+(H/\sigma)^m$ times this error. Choose $m$ so the
+result is at most $\|F\|_1/2$ and absorb it.
+\end{proof}
+
+\begin{lemma}[Local margin]\label{lem:margin}
+\ReaderInteractive{offsets}
+Fix $0<\eta,\sigma<1$ and set $q=k+\lfloor\eta k\rfloor$.
+There exist $R>1$, $\delta>0$ and $\gamma>0$ such that the following
+holds for all large $k$. For a nonempty finite node set, call a
+complementary arc long if its length exceeds $\delta/k$. Suppose
+every window of radius $R/k$ contains less than $(1-\sigma)/q$ in
+total length of long gaps, counting only the portions inside it.
+Then every $f\in\mathcal T_k$ nonnegative at the nodes satisfies
+$\mu f\ge\gamma\|f\|_1$.
+\end{lemma}
+\begin{proof}
+\uses{lem:restriction}
+Fix a centre $y$. Spend the extra $\ell=q-k$ grid points on
+localization by setting $g_y(x)=f(x)F_\ell(x-y)$. The degree of
+$g_y$ is at most $q-1$, so every rotated grid integrates it exactly.
+
+A rotation is specified by its offset in $[0,1/q)$. Project each
+long gap portion in the window onto this interval by reduction
+modulo $1/q$. The union of the projections has length less than
+$(1-\sigma)/q$. Every offset outside that union gives a grid
+missing all the long gaps inside the window. We impose no condition
+on where that grid lands outside the window.
+Figure~\ref{fig:offsets} shows why the rotation can depend on the window.
+\input{figure}
+
+Let $E_y$ be the union of these allowed grids and $p_y=\mu E_y$.
+Each grid cell contains the same allowed fraction $p_y\ge\sigma$.
+Integrate the exact grid average over the allowed offsets and use
+Lemma~\ref{lem:restriction}. With $(g_y)_-=\max(-g_y,0)$ this gives
+\[
+ p_y\mu g_y=\int_{E_y}g_y\,d\mu
+ \ge d_\sigma\|g_y\|_1-2\int_{E_y}(g_y)_-\,d\mu .
+\]
+Divide first by $p_y$. The positive coefficient is at least
+$d_\sigma$ and the loss coefficient at most $2/\sigma$.
+Now average over $y$. The kernel integrates to one, so $\mu g_y$
+averages to $\mu f$ and $\|g_y\|_1$ to $\|f\|_1$.
+
+Outside the window, at circular distance $z>R/k$, the geometric
+sum gives $F_\ell\le1/(4\ell z^2)$. Integrating in $y$ first bounds
+this part of the averaged negative integral by
+$k\|f\|_1/(2\ell R)$. Inside the window only short gaps contribute.
+On each, the negative part of $f$ is bounded by the integral of
+$|f'|$ from the preceding node. Averaging the kernel and summing
+these gaps costs at most $(\delta/k)\|f'\|_1$. Consequently
+\[
+ \mu f\ge\left[d_\sigma-\frac2\sigma
+ \left(\frac{k}{2\ell R}+20\pi\delta\right)\right]\|f\|_1 .
+\]
+Choose $R$ large, then $\delta$ small, to leave $\gamma=d_\sigma/2$.
+\end{proof}
+
+\section{A reserve of extra deletions}\label{sec:reserve}
+\ReaderPartOf{thm:main}
+Partition the circle into $k$ equal half-open bins and put $m=M/k$.
+To bound every weight at once, we will assign arbitrary nonnegative
+prices to the nodes. Each bin can carry only a limited mass. If we
+can discard its most expensive nodes, we can place that mass at a cost
+comparable to spreading it evenly. We reserve enough deletions to do
+this in every bin at once.
+
+\begin{lemma}[Simultaneous deletions]\label{lem:reserve}
+In the upper regime of Theorem~\ref{thm:main} there are constants
+$D,\tau,\gamma>0$ depending only on $s,a$ such that with probability
+tending to one both statements hold. Every bin initially contains
+at most $Dm$ nodes. After any $h$ or fewer deletions followed by
+up to $u=\lfloor\tau m\rfloor$ additional deletions in each bin,
+every $f\in\mathcal T_k$ nonnegative on the remainder satisfies
+$\mu f\ge\gamma\|f\|_1$.
+\end{lemma}
+\begin{proof}
+\uses{lem:margin}
+Since $m$ is at least a fixed positive multiple of $\log k$, the
+binomial upper bound $(\exp(1)/D)^{Dm}$ for a single bin and a union
+bound give the first assertion for large fixed $D$.
+
+Choose $r<1$ close to one and $\tau'>0$ small. We first require
+\begin{equation}\label{eq:tail}
+ k\Pr\{\operatorname{Bin}(M,r/k)\le h+\tau'm\}=o(1),
+\end{equation}
+where $\operatorname{Bin}$ denotes a binomial count. At mean
+$\lambda=rm$ and cutoff $v=h+\tau'm<\lambda$, exponential Markov
+gives the bound $\exp(-\lambda+v+v\log(\lambda/v))$ for the probability.
+For finite $a$, $\lambda/\log k\to rsC(a)$ and
+$v/\log k\to a+\tau'sC(a)$. At $r=1,\tau'=0$ the limiting decay
+rate on the $\log k$ scale is
+$sC(a)-a+a\log(a/(sC(a)))>1$. Continuity gives \eqref{eq:tail}.
+For $a=\infty$ take $r-\tau'>1/s$. The exponent is then bounded
+above by a negative constant times $h$.
+
+Now choose $\eta,\sigma$ so $(1-\sigma)/(1+\eta)>r$ and take
+$R,\delta$ from Lemma~\ref{lem:margin}. A window meets at most
+$\lceil2R\rceil+2$ bins, so choose
+$\tau=\tau'/(\lceil2R\rceil+2)$. The total budget in any one window
+is at most $h+\tau'm$. The remainder is nonempty since
+$h/M\to0$ and we can take $\tau<1/2$.
+
+If the gap condition fails, some window contains portions of long
+gaps of total length at least $(1-\sigma)/q$. At most two gaps are
+clipped by the window ends. All others have length greater than
+$\delta/k$, so there are at most $2+2R/\delta$ portions altogether.
+Their interiors contain only deleted nodes.
+
+Round each portion strictly inward to a union of cells of the regular
+mesh with $\lceil k/\rho\rceil$ cells. The loss per portion is at
+most $2\rho/k$, so for sufficiently small fixed $\rho>0$ the union
+still has length at least $r/k$. There are only $O(k)$ possible
+unions. Choose a starting cell, then a subset of a bounded number
+of consecutive cells since the window length is $2R/k$.
+For each fixed union its initial count dominates the binomial count
+in \eqref{eq:tail}. A union bound excludes every such failure,
+regardless of how the deletions were chosen.
+\end{proof}
+
+\section{Bounds on every weight}\label{sec:weights}
+\ReaderPartOf{thm:main}
+We prove the upper bound also for a slightly perturbed target, so we
+can apply it to an empirical distribution in the final section.
+
+\begin{proposition}[Weight bounds]\label{prop:weights}
+On the event of Lemma~\ref{lem:reserve}, let $T$ be any positive
+linear functional on $\mathcal T_k$ with $T1=1$ and
+\[
+ |Tf-\mu f|\le\varepsilon\|f\|_1\qquad(f\in\mathcal T_k).
+\]
+For sufficiently small fixed $\varepsilon>0$, every set $S$ left by
+the first deletions admits weights in $[c/M,B/M]$ representing $T$
+exactly. The constants are uniform in $T$ and $S$.
+\end{proposition}
+\begin{proof}
+\uses{lem:reserve}
+First give every survivor $c/M$. Put
+$P_S f=M^{-1}\sum_{i\in S} f(x_i)$, without renormalizing.
+In each bin the supremum of $|f|$ is at most its average there plus
+the integral of $|f'|$ there. The count bound and \eqref{eq:derivative}
+therefore give
+\[
+ |P_S f|\le D(\|f\|_1+k^{-1}\|f'\|_1)
+ \le D(1+20\pi)\|f\|_1 .
+\]
+Choose $\varepsilon,c>0$ so that $\kappa=\varepsilon+cD(1+20\pi)$
+is less than $\min(\gamma,1)/2$. The residual $L=T-cP_S$ then
+satisfies $|Lf-\mu f|\le\kappa\|f\|_1$.
+
+Keep $L$ fixed during the extra deletions. On any allowed remainder,
+nonnegativity of $f$ implies $Lf\ge(\gamma-\kappa)\|f\|_1$.
+Hence $L$ is a nonnegative combination of evaluations on that
+remainder. Otherwise separation from their closed finitely generated
+cone would give just such an $f$ with $Lf<0$.
+
+Every nonnegative representation of $L$ puts mass at most $D'/k$
+in each bin, where $D'=\pi^2(1+\kappa)/4$. Indeed centre $F_k$ on
+the bin. At distance $z\le1/(2k)$ it is at least $4k/\pi^2$ by
+$\sin(\pi kz)\ge2kz$ and $\sin(\pi z)\le\pi z$, with the value at
+zero taken by continuity. Its integral is one and $L$ evaluates
+the translate at no more than $1+\kappa$.
+
+Assign arbitrary prices $b_i\ge0$ to the survivors. In each bin
+discard its $u$ most expensive nodes, or all if fewer. Every remaining
+price is at most the sum of the bin's prices divided by $u+1$.
+Choose a representation on the remainder and extend it by zeros.
+Its total cost is at most
+\[
+ \frac{D'}{k(u+1)}\sum_{i\in S} b_i
+ \le\frac{D'}{\tau M}\sum_{i\in S}b_i .
+\]
+So far the representation may depend on the prices. Let $W$ consist
+of all nonnegative representations of $L$ on $S$. This convex set
+is compact since the total mass is fixed. Adding the nonnegative
+orthant gives a closed convex set. If the vector with every coordinate
+$D'/(\tau M)$ lay outside it, strict separation would give a linear
+functional cheaper there than anywhere on the set. Its prices must
+be nonnegative since the set extends indefinitely in each positive
+coordinate direction. This contradicts the cost bound. Thus one
+representation meets all caps simultaneously. Returning the initial
+$c/M$ gives $B=c+D'/\tau$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For $s>1$ apply Proposition~\ref{prop:weights} with $T=\mu$ on the
+event of Lemma~\ref{lem:reserve}. For $s<1$ use Proposition~\ref{prop:holes}.
+\end{proof}
+
+\section{An empirical target and a Gaussian posterior}\label{sec:application}
+
+A finite sample gives a second integration problem. We want to replace
+the sum of its log likelihoods by a weighted sum over the surviving
+observations. The target now depends on the very nodes from which we
+sample. In the following example, matching the low frequencies suffices
+because the remaining frequencies carry very little weight. We also
+show how large an empty arc must be to force the loss to diverge.
+
+Fix $b>0$. For $j\ge 1$ put $d_j=D\exp(-j^b)$, choosing $D>0$ so
+that $\sum_{j\ge1}d_j^2=1/4$. Use the real feature vector
+\[
+ v(x)=(1,d_1\cos(2\pi x),d_1\sin(2\pi x),
+             d_2\cos(4\pi x),d_2\sin(4\pi x),\ldots).
+\]
+Give the coordinates of $\theta$ independent standard normal priors.
+An observation at $x$ contributes $\langle v(x),\theta\rangle$ to the
+log density, up to an additive constant. The series converges absolutely
+and uniformly almost surely since the expected sum of the absolute
+coefficients is finite. One likelihood interpretation fits a centred
+normal response with standard deviation
+$\exp(-\langle v(x),\theta\rangle)$ to responses that are always zero.
+This interpretation is misspecified.
+
+Let $X_1,\ldots,X_N$ be independent with law $\mu$. Write $\Pi$ for
+the full posterior and $\Pi_w$ for the posterior using nonnegative
+weights $w_i$ on surviving indices $I$. Put $u=\sum_{i=1}^N v(X_i)$.
+Exponential tilting by a square-summable vector shifts the Gaussian
+mean by that vector and adds half its squared norm to the log
+normalizer, by the Gaussian moment generating function. Taking the
+expectation of the log density ratio gives the Kullback--Leibler divergence
+\begin{equation}\label{eq:gaussian-loss}
+ \mathrm{KL}(\Pi_w\Vert\Pi)
+ =\frac12\left\|u-\sum_{i\in I}w_i v(X_i)\right\|_2^2 .
+\end{equation}
+
+\begin{corollary}\label{cor:fourier}
+Put $K=\lfloor(\log N)^{1/b}\rfloor$. Draw $M$ indices independently
+and uniformly with replacement from the $N$ observations. Allow the
+deletion of up to $h$ distinct sampled indices, keeping the full
+target fixed. Suppose $h$ grows at most polynomially in $\log N$,
+$h/\log K\to a\in[0,\infty]$ and $M/L_K\to s\in(0,\infty)$,
+where $L_K$ is given by \eqref{eq:scale}.
+
+If $s>1$, with probability tending to one every deletion admits weights
+between $cN/M$ and $BN/M$ on all survivors for which
+\eqref{eq:gaussian-loss} is at most a deterministic bound tending
+to zero. If $s<1$, with probability tending to one some deletion
+forces \eqref{eq:gaussian-loss} above a deterministic bound tending
+to infinity for every nonnegative choice of weights. The bounds
+depend only on the parameters and sample sizes.
+\end{corollary}
+\begin{proof}
+\uses{lem:sign,prop:holes,lem:reserve,prop:weights}
+The probability of drawing any index twice is at most $M(M-1)/(2N)=o(1)$.
+Conditional on distinct indices the sampled angles are independent
+and uniform under the joint law of data and draws. We will also use a
+bound for the full empirical measure $\mu_N$. For $f\in\mathcal T_k$,
+each Fourier coefficient has modulus at most $\|f\|_1$, so
+\[
+ |(\mu_N-\mu)f|\le H_k\|f\|_1,\qquad
+ H_k=\sum_{1\le |j|\le k}|\mu_N e_j|,\qquad
+ \mathbb E H_k\le 2k/\sqrt N .
+\]
+The last inequality follows by taking second moments and using
+independence. For either cutoff below, $k\sim K$, so $k^2 H_k$
+tends to zero in probability. We intersect this high probability
+event with the sampling bounds without assuming independence.
+
+Take $A=10+10/b$. For $s>1$ choose
+\[
+ k=\left\lceil(\log N+A\log\log N)^{1/b}\right\rceil .
+\]
+Since $L_k/L_K\to1$, Lemma~\ref{lem:reserve} and
+Proposition~\ref{prop:weights} apply with target $\mu_N$ on
+$H_k\le\varepsilon$. Multiply their weights by $N$. The total mass
+is $N$ and the first $k$ frequencies agree exactly. Each remaining
+sine and cosine pair contributes at most $4N^2d_j^2$ to the squared
+norm in \eqref{eq:gaussian-loss}. Thus the loss is at most
+\[
+ 2N^2\sum_{j>k}d_j^2
+ = O_b\bigl(N^2(1+k)^{1+b}\exp(-2k^b)\bigr)=o(1),
+\]
+by comparison with the integral of $\exp(-2x^b)$ and substitution
+of $x^b$ as the integration variable.
+
+For $s<1$ take $k=\lfloor(\log N-A\log\log N)^{1/b}\rfloor$.
+Again $L_k/L_K\to1$. Proposition~\ref{prop:holes} gives a deletion
+leaving an empty arc of length $(1+\xi)/(k+1)$ for some fixed $\xi>0$.
+The test $f$ of Lemma~\ref{lem:sign} is nonpositive on the survivors,
+has $\|f\|_1\le2$, and has mean
+\[
+ \cos\frac{\pi}{k+1}-\cos\frac{(1+\xi)\pi}{k+1}.
+\]
+This is bounded below by a positive multiple of $k^{-2}$, as is
+$\mu_N f$ with probability tending to one. The discrepancy in the
+unnormalized sum of $f$ is therefore at least a positive multiple of
+$N/k^2$. Expressing $f$ in the coordinates of $v$ costs a coefficient
+vector of norm at most a constant times $\sqrt{k}\exp(k^b)$, since
+each Fourier coefficient has modulus at most two. Cauchy--Schwarz in
+\eqref{eq:gaussian-loss} bounds the loss below by a positive multiple
+of $N^2\exp(-2k^b)/k^5$, which tends to infinity.
+\end{proof}
+
+\paragraph{The critical window.}
+When $M/L_k\to1$, does the probability of a nonnegative rule after
+every allowed deletion track the probability that no deletion can
+leave a gap longer than $1/(k+1)$? The five-node example separates
+the two events for deterministic nodes. Our proof uses fixed slack
+to control groups of gaps and leaves their difference in probability
+at criticality open.
+
+\input{references}
+\end{document}

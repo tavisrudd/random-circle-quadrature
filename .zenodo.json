@@ -1,0 +1,23 @@
+{
+  "title": "Sharp Thresholds for Positive Quadrature on the Circle After Random Sampling and Adversarial Erasures",
+  "description": "We prove a sharp threshold for exact integration of trigonometric polynomials of degree at most k against uniform probability on the circle. An adversary may erase up to h of M independent uniform points after seeing them. When h/log k tends to a finite a, the threshold is C(a) k log k, where C(0) = 1 and for a > 0 the constant C(a) > a solves C − a + a log(a/C) = 1. When h/log k tends to infinity, the threshold is kh. A fixed fraction above the threshold, with high probability every allowed deletion admits weights comparable to 1/M on every survivor. A fixed fraction below it, with high probability some deletion rules out even nonnegative weights. The proof controls the total length of long gaps in short arcs and rotates a regular grid locally.",
+  "creators": [
+    {
+      "name": "Rudd, Tavis",
+      "orcid": "0009-0003-6405-3275",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "keywords": [
+    "positive quadrature",
+    "trigonometric polynomials",
+    "random sampling",
+    "uniform spacings",
+    "adversarial erasures"
+  ],
+  "notes": "Correspondence: tavis@damnsimple.com"
+}

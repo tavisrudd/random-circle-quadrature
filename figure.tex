@@ -1,0 +1,30 @@
+\ReaderFigure{The first window forbids offsets strictly between two and eight tenths of a grid spacing. The second forbids offsets from seven tenths around through zero to three tenths, excluding the endpoints. One tenth works in the first window and five tenths in the second. No offset works in both.}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[draw,minimum height=7mm,inner xsep=4mm] at (5,1.5)
+  {Offset in tenths of a grid spacing};
+\foreach \pos in {0,...,10}{
+  \node at (\pos,.71) {\pos};
+  \draw[black!30,densely dotted] (\pos,.39) -- (\pos,-1.08);
+}
+\node[anchor=east] at (-.35,0) {First window};
+\node[anchor=east] at (-.35,-.86) {Second window};
+\foreach \level in {0,-.86}{
+  \draw[line width=.65pt] (0,\level) -- (10,\level);
+}
+\draw[black!60,line width=5pt] (2,0) -- (8,0);
+\draw[black!60,line width=5pt] (0,-.86) -- (3,-.86);
+\draw[black!60,line width=5pt] (7,-.86) -- (10,-.86);
+\foreach \pos/\level in {2/0,8/0,3/-.86,7/-.86}{
+  \draw[fill=white,line width=.8pt] (\pos,\level) circle (3pt);
+}
+\fill[black!80] (1,0) circle (4pt);
+\fill[black!80] (5,-.86) circle (4pt);
+\end{tikzpicture}
+\caption{Two windows with one long gap each. Thick bars mark forbidden
+offsets, open circles mark gap endpoints and solid dots mark
+admissible choices. The offsets 0 and 10 coincide. Each gap rules out
+six tenths of the offsets, and together they rule out every rotation.}
+\label{fig:offsets}
+\end{figure}
