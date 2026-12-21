@@ -1,10 +1,9 @@
-\ReaderFigure{The first window forbids offsets strictly between two and eight tenths of a grid spacing. The second forbids offsets from seven tenths around through zero to three tenths, excluding the endpoints. One tenth works in the first window and five tenths in the second. No offset works in both.}
+\ReaderFigure{The scale gives the grid offset in tenths of a grid spacing. The first window forbids offsets strictly between two and eight tenths of a grid spacing. The second forbids offsets from seven tenths around through zero to three tenths, excluding the endpoints. One tenth works in the first window and five tenths in the second. No offset works in both.}
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}[x=.51cm,y=1cm]
-% A transparent bounding path identifies the top of the PDF crop for the Reader.
-\node[draw,draw opacity=0,text opacity=1,minimum height=6mm] at (1.9,1.42)
-  {Offset in tenths of a grid spacing};
+% The Reader crops the PDF from the bounding path around the tick labels.
+\draw[draw opacity=0] (-.5,.34) rectangle (10.7,1.08);
 \foreach \pos in {0,...,10}{
   \node at (\pos,.71) {\pos};
   \draw[black!30,densely dotted] (\pos,.39) -- (\pos,-1.08);
@@ -23,7 +22,8 @@
 \fill[black!80] (1,0) circle (4pt);
 \fill[black!80] (5,-.86) circle (4pt);
 \end{tikzpicture}
-\caption{Two windows with one long gap each. Thick bars mark forbidden
+\caption{The scale gives the grid offset in tenths of a grid spacing.
+Each window has one long gap. Thick bars mark forbidden
 offsets, open circles mark gap endpoints and solid dots mark
 admissible choices. The offsets 0 and 10 coincide. Each gap rules out
 six tenths of the offsets, and together they rule out every rotation.}
