@@ -1,0 +1,29 @@
+\ReaderFigure{Five equally spaced nodes on the left give an exact rule through degree three. On the right the top node moves a twenty-fifth of a turn counterclockwise. The largest gap grows from 0.20 to 0.24 turns, still below the dashed quarter turn, but even signed weights fail.}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\foreach \centre/\angle/\gap/\outcome in {0/90/0.20/Equal weights,4.4/104.4/0.24/No signed rule}{
+  \begin{scope}[shift={(\centre,0)}]
+    \draw[line width=.8pt] (0,0) circle (1.55);
+    \draw[black!60,line width=3.6pt] (18:1.55) arc (18:\angle:1.55);
+    \draw[dashed,line width=.6pt] (18:1.94) arc (18:108:1.94);
+    \foreach \edge in {18,108}{
+      \draw[line width=.6pt] (\edge:1.85) -- (\edge:2.03);
+    }
+    \foreach \fixed in {18,162,234,306}{
+      \fill (\fixed:1.55) circle (3pt);
+    }
+    \fill[black!80] (\angle:1.55) circle (4pt);
+    \node at (0,.19) {\gap};
+    \node at (0,-.32) {turns};
+    \node at (0,-2.04) {\outcome};
+  \end{scope}
+}
+\draw[fill=white,line width=.8pt] (4.4,1.55) circle (3pt);
+\end{tikzpicture}
+\caption{The thick arc marks a largest gap and the dashed arc spans a quarter turn.
+Moving the top node by 0.04 turns leaves the gap below that limit
+but destroys exactness through degree three. The open circle marks
+the former position.}
+\label{fig:five-nodes}
+\end{figure}

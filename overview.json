@@ -1,14 +1,14 @@
 {
-  "context": "Five equally spaced points integrate every trigonometric polynomial through degree three. Nudge one point by less than a twentieth of a turn. Every gap stays below a quarter turn, yet even signed weights fail. Why does the largest gap predict success for random points?",
+  "context": "Five equally spaced points integrate every trigonometric polynomial through degree three. Move one point. Can you repair the rule by changing the weights?",
   "results": [
-    ["thm:main", "Preventing a large empty arc and integrating exactly after erasures require the same leading number of draws."]
-  ],
-  "matters": [
-    "An exact rule could ignore most of the sample. Here the [weight bounds](result:prop:weights) let every surviving point contribute a comparable share at no extra leading cost."
+    [
+      "thm:main",
+      "For random points, requiring comparable weights on every survivor leaves the leading sample size at the spacing threshold."
+    ]
   ],
   "figure": {
-    "title": "Can one grid rotation work everywhere?",
-    "text": "Each row represents a short arc of the circle. Read down any column and a thick bar rules out that shift. Read across the rows and the dots show why [choosing a rotation locally](result:lem:margin) works."
+    "title": "A test both sets pass",
+    "text": "Both thick arcs fit inside a quarter turn. Why does that test predict success for random points when it fails here? The proof [rotates a grid locally](result:lem:margin)."
   },
   "related": [
     {

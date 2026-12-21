@@ -40,10 +40,12 @@ and rotate a regular grid separately in each arc.
 
 \section{When do the surviving nodes suffice?}\label{sec:intro}
 \ReaderFocus{thm:main}
-Five equally spaced points on a circle integrate every mode through
-degree three with equal weights. Move just the point at zero by $t$
-turns, where $0<t<1/20$. The largest gap is still less than a quarter
-turn. Can we repair the rule by changing the weights?
+Five equally spaced points with equal weights integrate every mode
+through degree three. Move the point at zero by $t$ turns, where
+$0<t<1/20$ (Figure~\ref{fig:five-nodes}). The largest gap stays below
+a quarter turn. Can we repair the rule by changing the weights?
+
+\input{five-nodes}
 
 Write $\mathbb T=\mathbb R/\mathbb Z$ for the circle in turns and $\mu$
 for uniform probability. Put $e_j(x)=\exp(2\pi \mathrm{i} jx)$ for integer $j$,
@@ -51,9 +53,8 @@ where $\mathrm{i}^2=-1$. The polynomial
 \[
  (\cos(2\pi x)-\cos(2\pi t))\sum_{j=-2}^2 e_j(x)
 \]
-vanishes at all five new nodes. The first factor vanishes at the moved
-point and the geometric sum vanishes at the other four. Yet the constant
-coefficient is $1-\cos(2\pi t)>0$. Even signed weights fail.
+vanishes at all five nodes, by the first factor at the moved point and
+by the geometric sum at the other four. Yet its constant coefficient is $1-\cos(2\pi t)>0$. Even signed weights fail.
 The original rule works because each nonconstant mode through degree
 three sums to zero on the grid.
 
@@ -98,7 +99,7 @@ for constants $0<c<B$ depending only on $s$ and $a$.
 If $s<1$, there is a deletion of at most $h$ indices for which
 \eqref{eq:rule} has no nonnegative solution.
 \end{theorem}
-\ReaderInteractive{offsets}
+\ReaderInteractive{pentagon}
 \uses{prop:holes,lem:reserve,prop:weights}
 
 Thus the ability to erase $o(\log k)$ points imposes no leading

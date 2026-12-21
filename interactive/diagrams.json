@@ -2,5 +2,9 @@
   "offsets": {
     "figure": "fig:offsets",
     "caption": "The scale gives the grid offset in tenths of a grid spacing. Each window has one long gap. Thick bars mark forbidden offsets, open circles mark gap endpoints and solid dots mark admissible choices. The offsets 0 and 10 coincide. Each gap rules out six tenths of the offsets, and together they rule out every rotation."
+  },
+  "pentagon": {
+    "figure": "fig:five-nodes",
+    "caption": "The thick arc marks a largest gap and the dashed arc spans a quarter turn. Moving the top node by 0.04 turns leaves the gap below that limit but destroys exactness through degree three. The open circle marks the former position."
   }
 }
