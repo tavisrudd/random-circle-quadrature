@@ -9,5 +9,11 @@
   "figure": {
     "title": "Can one grid rotation work everywhere?",
     "text": "Each row represents a short arc of the circle. Read down any column and a thick bar rules out that shift. Read across the rows and the dots show why [choosing a rotation locally](result:lem:margin) works."
-  }
+  },
+  "related": [
+    {
+      "paper": "attention-subset-cost",
+      "relation": "Both problems ask which original observations must remain available for reweighting. Here one set of weights must integrate every mode exactly. In softmax attention one set must approximate every query, even when the stream can end unexpectedly."
+    }
+  ]
 }
