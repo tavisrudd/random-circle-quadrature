@@ -1,15 +1,15 @@
 \ReaderFigure{The first window forbids offsets strictly between two and eight tenths of a grid spacing. The second forbids offsets from seven tenths around through zero to three tenths, excluding the endpoints. One tenth works in the first window and five tenths in the second. No offset works in both.}
 \begin{figure}[H]
 \centering
-\begin{tikzpicture}[x=1cm,y=1cm]
-\node[draw,minimum height=7mm,inner xsep=4mm] at (5,1.5)
+\begin{tikzpicture}[x=.51cm,y=1cm]
+\node[draw,minimum height=7mm,inner xsep=4mm] at (2.6,1.5)
   {Offset in tenths of a grid spacing};
 \foreach \pos in {0,...,10}{
   \node at (\pos,.71) {\pos};
   \draw[black!30,densely dotted] (\pos,.39) -- (\pos,-1.08);
 }
-\node[anchor=east] at (-.35,0) {First window};
-\node[anchor=east] at (-.35,-.86) {Second window};
+\node[anchor=east] at (-.8,0) {First window};
+\node[anchor=east] at (-.8,-.86) {Second window};
 \foreach \level in {0,-.86}{
   \draw[line width=.65pt] (0,\level) -- (10,\level);
 }
