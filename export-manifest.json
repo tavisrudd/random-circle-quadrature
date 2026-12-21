@@ -1,5 +1,5 @@
 {
-  "content_sha256": "833ce7c96ca2cc7dac64e72d08ad708592c76dbf92a09cc8efa990ead0db18f1",
+  "content_sha256": "f8658cd6d7daeadcbcbc205e6c027720b0b3b1bec58ed75eaad25ddbaade36ab",
   "excluded_path_count": 3,
   "excluded_release_outputs": [],
   "excluded_symlinks": [],
@@ -52,17 +52,17 @@
       "mode": "100644",
       "path": "PROVENANCE.md",
       "role": "provenance",
-      "sha256": "b87da9585e41299b8b05feab2083de0d1d288f634a3c3c0a07608e2397479833",
+      "sha256": "b9d178daf044ee7da520dac0297e99ba5d3249da3bcb4a86d1bef45fd527619a",
       "source_blob": null
     },
     {
-      "bytes": 2398,
+      "bytes": 2622,
       "mode": "100644",
       "path": "README.md",
       "rewrites": [],
       "role": "support",
-      "sha256": "32a58278c9f95037a0da6960a26279aea14194703820f8f36671e7f2cc897633",
-      "source_blob": "bef04f29358046b44f3aba7973289323a91b6dc7"
+      "sha256": "499758f0ad9c77e69b85a91b1eac58877aaedfe78ad7035510ebcb2386ca6954",
+      "source_blob": "a38586fbd18581f582444625fe5b2ef3ca5b8c8f"
     },
     {
       "bytes": 1583,
@@ -153,6 +153,15 @@
       "role": "manuscript-source",
       "sha256": "d1a14804e292751173e5b2381f499e9c0a09b63282fe2defb67699dc77ed581f",
       "source_blob": "d98073eeb6c01bd952fb4c7ae39df1bd3c0f797d"
+    },
+    {
+      "bytes": 154,
+      "mode": "100644",
+      "path": "release-history.json",
+      "rewrites": [],
+      "role": "verification",
+      "sha256": "dbd0dae4a0b2bad0233b922f2a955105020a9815bef7053156ca49876f755e5f",
+      "source_blob": "b4f660e33ba00a28c86af2235fe6e9480da1b268"
     }
   ],
   "github": "tavisrudd/random-circle-quadrature",
