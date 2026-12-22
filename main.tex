@@ -107,24 +107,48 @@ penalty in sample size. When $h/\log k\to\infty$, the leading cost
 per erasure is $k$ draws.
 
 \paragraph{Relation to earlier results.}
-The constants in \eqref{eq:scale} come from maximal spacings.
-See Deheuvels and Devroye \cite[Theorem 1]{DD} and the interval
-coverage laws of Penrose \cite[Proposition 4.9]{Penrose}.
-Here a spacing spanning $h+1$ successive gaps can be emptied by
-deleting its $h$ interior nodes. We give the probability estimates on
-the circle because the upper bound needs several gaps at once.
+Existence of positive quadrature rules for finite-dimensional spaces of
+functions goes back to Richter \cite{Richter} and Tchakaloff
+\cite{Tchakaloff}, with a modern convex-geometric proof by Bayer and
+Teichmann \cite{BT}; here the question is when a given irregular or
+random node set admits nonnegative weights. On the circle,
+Marcinkiewicz and Zygmund \cite{MZ} established equivalence between
+continuous and discrete $L^p$ norms on regular grids, and
+Gr\"ochenig \cite{Grochenig} extended $L^2$ sampling inequalities to
+irregular node sets whose maximal gap stays below a fixed fraction of
+$1/k$. For positive quadrature of degree $k=2n-1$, the covering radius
+bound $1/(4n)$ from the sign-test method of Yudin \cite{Yudin} and
+Reimer \cite{Reimer} (see also Kunis \cite[Remark 3.4(i)]{Kunis})
+corresponds to a whole gap of at most $1/(2n)=1/(k+1)$. The five nodes
+show why the converse needs more information. Positive quadrature under
+a sufficiently fine mesh condition has a precedent in Filbir and
+Mhaskar \cite[Theorem 5.5]{FM}.
 
-For degree $2n-1$, the covering radius bound $1/(4n)$ attributed to
-Reimer and Yudin by Kunis \cite[Remark 3.4(i)]{Kunis} corresponds
-to a whole gap of at most $1/(2n)$. This is $1/(k+1)$ for $k=2n-1$.
-The five nodes show why the converse needs more information.
-Positive quadrature under a sufficiently fine mesh condition has
-a precedent in Filbir and Mhaskar \cite[Theorem 5.5]{FM}.
-For random nodes, Neumayer, Sch\"afer and Ullrich
-\cite[Theorem 1.1]{NSU} already give order $k\log k$ without
-erasures in this setting, with a prescribed factor of three between
-weight bounds. Here we determine the leading sample size under
-erasures and allow the weight bounds to depend on the slack.
+The constants in \eqref{eq:scale} come from random circle coverage and
+maximal spacings. Exact coverage probabilities for random arcs on the
+circle go back to Stevens \cite{Stevens}, with asymptotic coverage laws
+and moment analyses developed by Flatto \cite{Flatto}, Siegel
+\cite{Siegel}, Holst \cite{Holst}, and Janson \cite{Janson} for single
+and multiple covering. Deleting up to $h$ interior nodes empties any
+spacing spanning $h+1$ successive gaps, so preventing an empty arc of
+length $1/(k+1)$ after erasures is equivalent to bounding the maximal
+$(h+1)$-spacing; see Deheuvels and Devroye \cite[Theorem 1]{DD} and the
+interval coverage laws of Penrose \cite[Proposition 4.9]{Penrose}. We
+give the probability estimates on the circle directly because the upper
+bound needs several gaps inside a local window at once.
+
+In modern sampling discretization, random nodes yield
+Marcinkiewicz--Zygmund inequalities and $L_2$-approximation bounds; see
+the survey of Kashin, Kosov, Limonova and Temlyakov \cite{KKLT} and
+Krieg and Ullrich \cite{KU}. For positive quadrature on random nodes
+without erasures, Neumayer, Sch\"afer and Ullrich
+\cite[Theorem 1.1]{NSU} already give order $k\log k$ in this setting,
+with a prescribed factor of three between weight bounds. Robustness of
+linear reconstruction to adversarial erasures has been studied in frame
+theory since Holmes and Paulsen \cite{HP}, where redundancy protects
+Hilbert-space frames against lost coefficients. Here we determine the
+leading sample size for positive quadrature under erasures and allow
+the weight bounds to depend on the slack.
 
 \paragraph{How the two bounds meet.}
 Below the threshold we find one arc the adversary can empty.
