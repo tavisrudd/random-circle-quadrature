@@ -1,5 +1,5 @@
 {
-  "content_sha256": "62d6d96f43442d0e8f4188c5c32b745b672a4be0b8a3a692e268a2022415e513",
+  "content_sha256": "67c37ac9a58f7f1640f5d9860fa7a9acbec00ee20469c228fab4dd9c4d5a3a14",
   "excluded_path_count": 3,
   "excluded_release_outputs": [],
   "excluded_symlinks": [],
@@ -39,20 +39,20 @@
       "source_blob": "48fe1688b86d4e1feef1d929170e74cc8adff356"
     },
     {
-      "bytes": 784,
+      "bytes": 882,
       "mode": "100644",
       "path": "Makefile",
       "rewrites": [],
       "role": "support",
-      "sha256": "17cd15d4597cc865d4955f24d4833d58577afb200fb3c7c733ff0f6743ac7d3e",
-      "source_blob": "3b7939661beccc01b33ed45999ce66a49483c1a0"
+      "sha256": "8e02c777c5c7502db874092a9a542b8880014702c16f8911f586e93982a5a05b",
+      "source_blob": "8a5ef882cc5670395d3223544f30ce55ccf3b91f"
     },
     {
-      "bytes": 432,
+      "bytes": 389,
       "mode": "100644",
       "path": "PROVENANCE.md",
       "role": "provenance",
-      "sha256": "70fbc024a92e58c940d74d6bec478c58a911f221b709ff6d4e5c8baab846160b",
+      "sha256": "36eb3555384fd6f3f86ab086dc5d1d5feb356fe9cb71268438faafbadf0aec4c",
       "source_blob": null
     },
     {
@@ -81,24 +81,6 @@
       "role": "manuscript-source",
       "sha256": "e5168bc998021dd93a6faa122bf8ea09a41605a0908c3820ac3ddfa30038f23b",
       "source_blob": "d89ccae1cadb79bc879f68fdcbd5e303f7f8f45e"
-    },
-    {
-      "bytes": 567,
-      "mode": "100644",
-      "path": "flake.lock",
-      "rewrites": [],
-      "role": "support",
-      "sha256": "9ae203c10f2e27ff1a11363a02ac43747d9766f8f17c975b5d825ed480d120cc",
-      "source_blob": "c06115a1e8e270fb2772ce0ef216d75ab95e492f"
-    },
-    {
-      "bytes": 2629,
-      "mode": "100644",
-      "path": "flake.nix",
-      "rewrites": [],
-      "role": "support",
-      "sha256": "8c6e68012ee70585c3df5d4fdf7bd4dd3565c89ff019158545026ff230cd6cff",
-      "source_blob": "d714db96732ee20b4e8d7687b70c871458326634"
     },
     {
       "bytes": 686,
@@ -164,13 +146,31 @@
       "source_blob": "b7b3327965653313542ad1839d57cc6ec1a8adbc"
     },
     {
-      "bytes": 154,
+      "bytes": 342,
       "mode": "100644",
       "path": "release-history.json",
       "rewrites": [],
       "role": "verification",
-      "sha256": "dbd0dae4a0b2bad0233b922f2a955105020a9815bef7053156ca49876f755e5f",
-      "source_blob": "b4f660e33ba00a28c86af2235fe6e9480da1b268"
+      "sha256": "6d9d77869430f72f60343a3b8e8ed77059f26b0e5746cea34aec474c9127e10b",
+      "source_blob": "a7163b3e900c40c7b3317d00cf7e788f1520a8fc"
+    },
+    {
+      "bytes": 567,
+      "mode": "100644",
+      "path": "toolchain/flake.lock",
+      "rewrites": [],
+      "role": "support",
+      "sha256": "9ae203c10f2e27ff1a11363a02ac43747d9766f8f17c975b5d825ed480d120cc",
+      "source_blob": "c06115a1e8e270fb2772ce0ef216d75ab95e492f"
+    },
+    {
+      "bytes": 2629,
+      "mode": "100644",
+      "path": "toolchain/flake.nix",
+      "rewrites": [],
+      "role": "support",
+      "sha256": "8c6e68012ee70585c3df5d4fdf7bd4dd3565c89ff019158545026ff230cd6cff",
+      "source_blob": "d714db96732ee20b4e8d7687b70c871458326634"
     }
   ],
   "github": "tavisrudd/random-circle-quadrature",
