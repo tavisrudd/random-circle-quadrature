@@ -593,3 +593,499 @@
 \ReaderUse{sec:conclusion}{sec:intro}{M}
 \ReaderUse{sec:conclusion}{sec:intro}{L_k}
 \ReaderUse{sec:conclusion}{paper-start}{k}
+
+% sec:sparse
+\ReaderUse{sec:sparse}{sec:intro}{\mathbb T}
+\ReaderUse{sec:sparse}{sec:intro}{\mathbb R}
+\ReaderUse{sec:sparse}{sec:intro}{\mathbb Z}
+\ReaderUse{sec:sparse}{sec:intro}{M}
+\ReaderUse{sec:sparse}{paper-start}{h}
+\ReaderUse{sec:sparse}{sec:lower}{O}
+\ReaderUse{sec:sparse}{paper-start}{o}
+\ReaderSymbol{sec:sparse}{n}
+  {Frequency scale}{Positive integer}
+  {The rule integrates trigonometric polynomials through degree $n-1$; lengths are often scaled by $n$.}
+  {}{sec:sparse}
+\ReaderSymbol{sec:sparse}{L}
+  {Logarithmic scale}{Positive real}
+  {The logarithm $\log n$, used in the sparse critical window.}
+  {}{sec:sparse}
+\ReaderSymbol{sec:sparse}{\lambda}
+  {Scaled sample size}{Positive real}
+  {The ratio $M/n$, equal to $\log M+h\log\log M+x$ in the critical window.}
+  {}{sec:sparse}
+\ReaderSymbol{sec:sparse}{x}
+  {Critical-window offset}{Real number}
+  {The bounded offset in the expression for $M/n$.}
+  {}{sec:sparse}
+\ReaderSymbol{sec:sparse}{\tau}
+  {Long-gap cutoff}{Positive real}
+  {The scaled length $L^{-1/3}$ above which a gap is counted as long.}
+  {}{sec:sparse}
+\ReaderSymbol{sec:sparse}{\epsilon}
+  {Length slack}{Positive real}
+  {The quantity $L^{-1/4}$ controlling the total scaled length of long gaps in a window.}
+  {}{sec:sparse}
+\ReaderSymbol{sec:sparse}{\omega}
+  {Thin-gap scale}{Positive real}
+  {The quantity $(\log L)/L$, used to control pairs of gaps and the near-critical interval.}
+  {}{sec:sparse}
+\ReaderSymbol{sec:sparse}{p}
+  {Separating polynomial}{Real trigonometric polynomial}
+  {A mean-zero polynomial of degree at most $n-1$, strictly negative at the nodes and normalized to have integral norm one.}
+  {}{lem:local-root}
+\ReaderSymbol{sec:sparse}{K}
+  {Localization kernel}{Trigonometric polynomial}
+  {A strictly positive integral-one kernel concentrated in a window around its center.}
+  {}{lem:local-root}
+\ReaderSymbol{sec:sparse}{m}
+  {Kernel degree}{Nonnegative integer}
+  {The degree $b(a-1)$ of the localization kernel.}
+  {}{lem:local-root}
+\ReaderSymbol{sec:sparse}{q}
+  {Cell count}{Positive integer}
+  {The integer $n+m$, used to divide the circle into cells of length $1/q$ turns.}
+  {}{lem:local-root}
+\ReaderSymbol{sec:sparse}{U}
+  {Localized norm}{Positive real}
+  {The integral of $|p|$ against the centered localization kernel.}
+  {}{lem:local-root}
+\ReaderSymbol{sec:sparse}{f}
+  {Localized polynomial}{Real trigonometric polynomial}
+  {The product of $p$ and the centered kernel, normalized in cell coordinates to have integral norm one.}
+  {}{lem:local-root}
+\ReaderSymbol{sec:sparse}{F}
+  {Positive grid sum}{Nonnegative real}
+  {The sum of the positive values of $f$ on the grid with the specified offset.}
+  {}{lem:local-root}
+\ReaderSymbol{sec:sparse}{d}
+  {Component deficit}{Nonnegative real}
+  {One minus the scaled length of the selected positive component.}
+  {}{lem:local-root}
+\ReaderSymbol{sec:sparse}{D}
+  {Gap deficit}{Nonnegative real}
+  {One minus the scaled length of the gap containing the selected component.}
+  {}{lem:local-root}
+\ReaderSymbol{sec:sparse}{g}
+  {Second-gap length}{Nonnegative real}
+  {Largest scaled length of another gap meeting the window, or zero if there is none.}
+  {}{lem:local-root}
+\ReaderSymbol{sec:sparse}{E_j}
+  {Exponential spacing variable}{Random variable}
+  {A mean-one exponential variable. Dividing all these variables by their sum gives the joint law of the original spacings.}
+  {}{thm:sparse}
+\ReaderSymbol{sec:sparse}{V}
+  {Exponential total}{Random variable}
+  {The sum of the $M$ independent mean-one exponential variables representing spacings.}
+  {}{thm:sparse}
+\ReaderSymbol{sec:sparse}{P_t}
+  {Exceedance probability}{Probability}
+  {Probability that a sum of $h+1$ consecutive exponential variables exceeds the threshold $t$.}
+  {}{thm:sparse}
+\ReaderSymbol{sec:sparse}{W}
+  {Exceedance count}{Random integer}
+  {Number of cyclic sums of $h+1$ consecutive exponentials exceeding the threshold.}
+  {}{thm:sparse}
+
+% sec:dense
+\ReaderUse{sec:dense}{sec:intro}{\mathbb T}
+\ReaderUse{sec:dense}{sec:intro}{\mathbb R}
+\ReaderUse{sec:dense}{sec:intro}{\mathbb Z}
+\ReaderUse{sec:dense}{sec:intro}{M}
+\ReaderUse{sec:dense}{sec:lower}{\Pr}
+\ReaderUse{sec:dense}{sec:lower}{O}
+\ReaderUse{sec:dense}{paper-start}{o}
+\ReaderSymbol{sec:dense}{n}
+  {Frequency scale}{Integer at least two}
+  {The desired rule integrates trigonometric polynomials through degree $n-1$.}
+  {}{sec:dense}
+\ReaderSymbol{sec:dense}{a}
+  {Scan length}{Positive real}
+  {The arc length $1/n$ used by the circular scan.}
+  {}{sec:dense}
+\ReaderSymbol{sec:dense}{D}
+  {Deletion depth}{Nonnegative integer}
+  {Fewest sampled points whose deletion prevents an exact nonnegative quadrature rule through degree $n-1$.}
+  {}{thm:scan}
+\ReaderSymbol{sec:dense}{S}
+  {Circular scan minimum}{Nonnegative integer}
+  {Smallest sample count in an open arc of length $1/n$.}
+  {}{thm:scan}
+\ReaderSymbol{sec:dense}{p}
+  {Test polynomial}{Real trigonometric polynomial}
+  {A mean-zero polynomial of degree at most $n-1$ with supremum norm one.}
+  {}{sec:dense}
+\ReaderSymbol{sec:dense}{P}
+  {Positive set}{Open subset of the circle}
+  {The set on which the test polynomial $p$ is strictly positive.}
+  {}{sec:dense}
+\ReaderSymbol{sec:dense}{h}
+  {Excess length bound}{Positive real}
+  {A bound on $|P|-a$ in the grid lemma, assumed smaller than a constant multiple of $1/n$.}
+  {}{lem:grid}
+\ReaderSymbol{sec:dense}{d}
+  {Component deficit}{Positive real}
+  {The difference $a-(v-u)$ when the selected component $(u,v)$ has length less than $a$.}
+  {}{lem:grid}
+\ReaderSymbol{sec:dense}{\ell_j}
+  {Other component length}{Nonnegative real}
+  {Length of the positive component containing $u+ja$, or zero if that point is outside $P$.}
+  {}{lem:grid}
+\ReaderSymbol{sec:dense}{F}
+  {Positive grid sum}{Nonnegative real}
+  {The sum of the positive entries of $p$ on a rotated grid. Since the grid sum vanishes, this equals half the sum of the absolute values.}
+  {}{lem:grid}
+\ReaderSymbol{sec:dense}{N}
+  {Sample count}{Nonnegative integer}
+  {For a set $I$, the number $N(I)$ of sampled points in $I$.}
+  {}{thm:scan}
+\ReaderSymbol{sec:dense}{L}
+  {Logarithmic scale}{Positive real}
+  {The logarithm $\log M$ in the dense scan proof.}
+  {}{thm:scan}
+\ReaderSymbol{sec:dense}{\eta}
+  {Other positive length}{Nonnegative real}
+  {The length of $P$ outside the selected component $(u,v)$.}
+  {}{thm:scan}
+\ReaderSymbol{sec:dense}{R}
+  {Other positive count}{Nonnegative integer}
+  {Number of samples in $P$ outside the selected component.}
+  {}{thm:scan}
+\ReaderSymbol{sec:dense}{\delta}
+  {Deficit bound}{Positive real}
+  {The bound $Cn^2(\log M)^2/M^2$ for the component deficit in the dense proof.}
+  {}{thm:scan}
+\ReaderSymbol{sec:dense}{Z_j}
+  {Stopping distance}{Nonnegative random variable}
+  {The larger distance reached on either side of the grid point $z_j$ by the specified sample-count stopping rule.}
+  {}{thm:scan}
+\ReaderSymbol{sec:dense}{H}
+  {Pair separation bound}{Nonnegative random variable}
+  {The quantity $4Cn\sum_{j=2}^{n-1}Z_j^2$ bounding the deficit between a selected sample pair and the scan length.}
+  {}{thm:scan}
+
+% paper-start
+\ReaderUse{paper-start}{sec:intro}{M}
+
+% sec:conclusion
+\ReaderUse{sec:conclusion}{paper-start}{h}
+
+% sec:sparse
+\ReaderUse{sec:sparse}{sec:intro}{\pi}
+\ReaderSymbol{sec:sparse}{C}
+  {Upper bound constant}{Positive real}
+  {A constant in the window hypothesis or an estimate. Its value can change between bounds.}
+  {}{sec:sparse}
+\ReaderSymbol{sec:sparse}{c}
+  {Lower bound constant}{Positive real}
+  {A positive constant whose value can change between estimates.}
+  {}{sec:sparse}
+\ReaderSymbol{sec:sparse}{A}
+  {Exclusion parameter}{Positive real}
+  {Fixes the width $A\omega^2$ of the interval of forbidden gap lengths.}
+  {}{lem:local-spacing}
+\ReaderSymbol{sec:sparse}{B}
+  {Pair bound parameter}{Positive real}
+  {Controls the excess $B\omega$ allowed in the combined length of two gaps meeting a window.}
+  {}{lem:local-spacing}
+\ReaderSymbol{sec:sparse}{C_B}
+  {Gap bound constant}{Positive real}
+  {The constant in the lower bound $1-C_B\omega^2$ for a gap when a rule fails. It can depend on $B$.}
+  {}{lem:local-root}
+\ReaderSymbol{sec:sparse}{j}
+  {Summation index}{Integer}
+  {Indexes a finite sum or sequence. For the spacing density it counts clockwise steps from the starting sample.}
+  {}{sec:sparse}
+\ReaderSymbol{sec:sparse}{a}
+  {Kernel average size}{Positive integer}
+  {The number $\lfloor n/L^3\rfloor$ of Fourier modes in the average used to construct $K$.}
+  {}{lem:local-root}
+\ReaderSymbol{sec:sparse}{b}
+  {Kernel power parameter}{Positive integer}
+  {The average in the kernel construction is raised in absolute value to the power $2b$, with $b=\lceil L\rceil$.}
+  {}{lem:local-root}
+\ReaderSymbol{sec:sparse}{i}
+  {Imaginary unit}{Complex number}
+  {The square root of $-1$ in the complex exponential.}
+  {}{lem:local-root}
+\ReaderSymbol{sec:sparse}{t}
+  {Circle coordinate}{Real number}
+  {The argument of the localization kernel in turns.}
+  {}{lem:local-root}
+\ReaderSymbol{sec:sparse}{y}
+  {Window center}{Circle point}
+  {A shift of the kernel chosen by averaging to preserve a lower bound for the signed integral.}
+  {}{lem:local-root}
+\ReaderSymbol{sec:sparse}{u}
+  {Left endpoint}{Cell coordinate}
+  {The left endpoint of the long positive component on a lift of the circle.}
+  {}{lem:local-root}
+\ReaderSymbol{sec:sparse}{v}
+  {Right endpoint}{Cell coordinate}
+  {The endpoint at which the localized polynomial has negative derivative bounded away from zero.}
+  {}{lem:local-root}
+\ReaderSymbol{sec:sparse}{\mathbb E}
+  {Expectation}{Linear functional}
+  {Average over the random exponential variables in the spacing representation.}
+  {}{thm:sparse}
+
+% proof-lem:local-spacing
+\ReaderSymbol{proof-lem:local-spacing}{r}
+  {Gap count}{Positive integer}
+  {Number of gaps in the collection whose endpoints are rounded inward.}
+  {}{proof-lem:local-spacing}
+\ReaderSymbol{proof-lem:local-spacing}{w}
+  {Scaled length}{Nonnegative real}
+  {Length in units of $1/n$, first for the union of rounded intervals and then for the clockwise spacing.}
+  {}{proof-lem:local-spacing}
+
+% grid-offsets
+\ReaderSymbol{grid-offsets}{s}
+  {Cell coordinate}{Real number}
+  {Position on the circle of length $q$. Its fractional part specifies the grid offset.}
+  {}{grid-offsets}
+\ReaderSymbol{grid-offsets}{t}
+  {Shift in cells}{Real number}
+  {A displacement of at most one cell in the derivative estimate, then a second grid offset for comparison.}
+  {}{grid-offsets}
+\ReaderSymbol{grid-offsets}{a}
+  {Kernel order}{Positive integer}
+  {Number of terms in the sum defining the auxiliary kernel, either $q$ or $2q$.}
+  {}{grid-offsets}
+\ReaderSymbol{grid-offsets}{H_a}
+  {Auxiliary kernel}{Trigonometric polynomial}
+  {Squared modulus of the sum of the first $a$ modes divided by $aq$ on the circle of length $q$.}
+  {}{grid-offsets}
+\ReaderSymbol{grid-offsets}{H_q}
+  {Kernel of order q}{Trigonometric polynomial}
+  {The auxiliary kernel with $q$ terms, subtracted in the reproducing formula.}
+  {}{grid-offsets}
+\ReaderSymbol{grid-offsets}{H_{2q}}
+  {Kernel of order twice q}{Trigonometric polynomial}
+  {The auxiliary kernel with $2q$ terms, doubled in the reproducing formula.}
+  {}{grid-offsets}
+\ReaderSymbol{grid-offsets}{r}
+  {Derivative order}{Nonnegative integer}
+  {Order zero, one or two in the uniform bound on the sum of local suprema.}
+  {}{grid-offsets}
+\ReaderSymbol{grid-offsets}{w}
+  {Short component cutoff}{Positive real}
+  {Upper bound in cells on the lengths of the components used in the Taylor estimate.}
+  {}{grid-offsets}
+\ReaderSymbol{grid-offsets}{j}
+  {Grid or frequency index}{Integer}
+  {Indexes grid translates in the grid sum and Fourier modes in the kernel and coefficient estimates.}
+  {}{grid-offsets}
+\ReaderSymbol{grid-offsets}{l}
+  {Grid translate}{Integer}
+  {Runs from zero through $q-1$ in the average isolating the two Fourier modes.}
+  {}{grid-offsets}
+\ReaderSymbol{grid-offsets}{u_j}
+  {Fourier coefficient}{Complex number}
+  {Coefficient of frequency $j$ of $f$ on the circle of length $q$.}
+  {}{grid-offsets}
+\ReaderSymbol{grid-offsets}{u_0}
+  {Mean coefficient}{Real number}
+  {The signed integral of $f$ divided by the period $q$.}
+  {}{grid-offsets}
+\ReaderSymbol{grid-offsets}{u_{j-q}}
+  {Paired coefficient}{Complex number}
+  {Coefficient at the negative frequency $j-q$ that contributes to the same grid average as frequency $j$.}
+  {}{grid-offsets}
+
+% proof-lem:local-root
+\ReaderSymbol{proof-lem:local-root}{s_0}
+  {Reference offset}{Real number}
+  {A grid offset with exactly one major hit and small positive sum near a tie.}
+  {}{proof-lem:local-root}
+\ReaderSymbol{proof-lem:local-root}{T}
+  {Endpoint allowance}{Positive real}
+  {A sufficiently large fixed multiplier of the slack used to keep the maximum unique.}
+  {}{proof-lem:local-root}
+\ReaderSymbol{proof-lem:local-root}{C_1}
+  {Terminal length constant}{Positive real}
+  {Sets the length $C_1\epsilon$ of the final segment in which a single major hit is found.}
+  {}{proof-lem:local-root}
+
+% proof-thm:sparse
+\ReaderSymbol{proof-thm:sparse}{t}
+  {Exceedance threshold}{Real number}
+  {One of the two deterministic thresholds bracketing $V/n$ with high probability.}
+  {}{proof-thm:sparse}
+\ReaderSymbol{proof-thm:sparse}{l}
+  {Block overlap}{Positive integer}
+  {Number of exponential variables shared by two distinct overlapping blocks.}
+  {}{proof-thm:sparse}
+\ReaderSymbol{proof-thm:sparse}{z}
+  {Density argument}{Positive real}
+  {Argument of the gamma density. In the overlap integral it measures the shortfall of the shared sum from the threshold.}
+  {}{proof-thm:sparse}
+\ReaderSymbol{proof-thm:sparse}{m'}
+  {Factorial moment order}{Positive integer}
+  {Fixed number of distinct cyclic blocks in an ordered tuple.}
+  {}{proof-thm:sparse}
+\ReaderSymbol{proof-thm:sparse}{O_{m',r}}
+  {Order bound with parameters}{Asymptotic notation}
+  {The implied constant may depend on the factorial moment order and the block size.}
+  {}{proof-thm:sparse}
+
+% sec:dense
+\ReaderUse{sec:dense}{sec:intro}{\pi}
+\ReaderUse{sec:dense}{paper-start}{k}
+\ReaderSymbol{sec:dense}{C}
+  {Upper bound constant}{Positive real}
+  {An absolute constant that may change between estimates.}
+  {}{sec:dense}
+\ReaderSymbol{sec:dense}{c}
+  {Lower bound constant}{Positive real}
+  {An absolute positive constant that may change between estimates.}
+  {}{sec:dense}
+\ReaderSymbol{sec:dense}{u}
+  {Left endpoint}{Real number}
+  {Left endpoint of the selected positive component on a lift of the circle.}
+  {}{lem:grid}
+\ReaderSymbol{sec:dense}{v}
+  {Right endpoint}{Real number}
+  {Right endpoint of the selected positive component on the same lift.}
+  {}{lem:grid}
+\ReaderSymbol{sec:dense}{j}
+  {Grid index}{Integer}
+  {Indexes points of the rotated grid with step $a$. The other components are tested at indices from two through $n-1$.}
+  {}{lem:grid}
+\ReaderSymbol{sec:dense}{t}
+  {Circle coordinate}{Real number}
+  {The argument of the polynomial in turns, also used to specify a grid rotation.}
+  {}{lem:grid}
+\ReaderSymbol{sec:dense}{s}
+  {Comparison rotation}{Real number}
+  {A second grid rotation, later fixed near a tie with exactly one positive entry.}
+  {}{lem:grid}
+\ReaderSymbol{sec:dense}{i}
+  {Imaginary unit}{Complex number}
+  {The imaginary unit in the Fourier representation of the polynomial.}
+  {}{lem:grid}
+\ReaderSymbol{sec:dense}{r}
+  {Frequency index}{Integer}
+  {Indexes Fourier coefficients of the mean-zero test polynomial.}
+  {}{lem:grid}
+\ReaderSymbol{sec:dense}{b_r}
+  {Fourier coefficient}{Complex number}
+  {Coefficient of $p$ at integer frequency $r$.}
+  {}{lem:grid}
+\ReaderSymbol{sec:dense}{b_{r-n}}
+  {Paired coefficient}{Complex number}
+  {The negative frequency $r-n$ contributes to the same rotated grid average as frequency $r$.}
+  {}{lem:grid}
+\ReaderSymbol{sec:dense}{K}
+  {Endpoint allowance}{Positive real}
+  {A sufficiently large absolute constant determining the interval of rotations with a unique positive maximum.}
+  {}{lem:grid}
+\ReaderSymbol{sec:dense}{I}
+  {Counting set}{Subset of the circle}
+  {The set in which samples are counted, usually an interval.}
+  {}{thm:scan}
+\ReaderSymbol{sec:dense}{\mu}
+  {Binomial mean}{Nonnegative real}
+  {Expected sample count in the interval under consideration.}
+  {}{thm:scan}
+\ReaderSymbol{sec:dense}{\lambda}
+  {Exponential parameter}{Real number}
+  {Parameter of absolute value at most one in the exponential moment of a centered count.}
+  {}{thm:scan}
+\ReaderSymbol{sec:dense}{R_j}
+  {Other component count}{Nonnegative integer}
+  {Sample count in the component of length $\ell_j$, taken to be zero if the grid point lies outside the positive set.}
+  {}{thm:scan}
+\ReaderSymbol{sec:dense}{x}
+  {Sample to the left}{Circle coordinate}
+  {Left sample of the ordered pair bracketing the selected component, then held fixed while integrating over the right sample.}
+  {}{thm:scan}
+\ReaderSymbol{sec:dense}{y}
+  {Sample to the right}{Circle coordinate}
+  {Right sample of the ordered pair on the same lift as the left sample.}
+  {}{thm:scan}
+\ReaderSymbol{sec:dense}{z_j}
+  {Stopping center}{Circle point}
+  {Grid point $x+ja$ about which the two sample searches are made.}
+  {}{thm:scan}
+\ReaderSymbol{sec:dense}{m}
+  {Walk length}{Nonnegative integer}
+  {Number of steps of the fair walk of entering and leaving samples.}
+  {}{thm:scan}
+\ReaderSymbol{sec:dense}{q}
+  {Half the even walk length}{Nonnegative integer}
+  {The binomial estimate first considers a walk of $2q$ steps.}
+  {}{thm:scan}
+\ReaderSymbol{sec:dense}{\mathbb E}
+  {Expectation}{Linear functional}
+  {Average over the remaining independent uniform samples after fixing the labelled pair.}
+  {}{thm:scan}
+
+% proof-thm:scan
+\ReaderSymbol{proof-thm:scan}{t}
+  {Additional distance}{Positive real}
+  {Distance travelled beyond the initial strip of width $\delta$ in the stopping probability bound.}
+  {}{proof-thm:scan}
+\ReaderSymbol{proof-thm:scan}{r}
+  {Product index}{Positive integer}
+  {Runs from one through $q$ in the product for the largest binomial mass.}
+  {}{proof-thm:scan}
+
+% scan-budget
+\ReaderUse{scan-budget}{paper-start}{h}
+
+% paper-start
+\ReaderUse{paper-start}{sec:intro}{a}
+\ReaderUse{paper-start}{sec:intro}{C}
+
+% sec:intro
+\ReaderUse{sec:intro}{sec:local}{L^2}
+\ReaderSymbol{sec:intro}{L^p}
+  {Power norm}{Function space notation}
+  {The norm obtained by taking the $p$th root of the integral or discrete average of the absolute value raised to power $p$.}
+  {}{sec:intro}
+\ReaderSymbol{sec:intro}{L_2}
+  {Square norm notation}{Function space notation}
+  {The approximation error is measured by the square root of the integral of the squared absolute error.}
+  {}{sec:intro}
+
+% sec:sparse
+\ReaderUse{sec:sparse}{paper-start}{k}
+\ReaderSymbol{sec:sparse}{e}
+  {Exponential base}{Positive real}
+  {Base of the natural logarithm. Raising it to a complex argument gives the complex exponential.}
+  {}{sec:sparse}
+\ReaderSymbol{sec:sparse}{O_A}
+  {Order bound with parameter}{Asymptotic notation}
+  {The implied constant may depend on the exclusion parameter $A$ as well as the fixed sampling assumptions.}
+  {}{sec:sparse}
+\ReaderSymbol{sec:sparse}{ds}
+  {Cell length element}{Differential}
+  {Integrate with respect to ordinary length on the circle of circumference $q$.}
+  {}{sec:sparse}
+\ReaderSymbol{sec:sparse}{dz}
+  {Integration element}{Differential}
+  {Integrate with respect to the shortfall of the shared sum from the threshold.}
+  {}{sec:sparse}
+
+% sec:dense
+\ReaderUse{sec:dense}{sec:sparse}{e}
+\ReaderSymbol{sec:dense}{\xi}
+  {Exponential argument}{Real number}
+  {A real variable in the inequality bounding one plus a number by its exponential.}
+  {}{sec:dense}
+
+% proof-thm:sparse
+\ReaderSymbol{proof-thm:sparse}{j}
+  {Counting index}{Nonnegative integer}
+  {Indexes the terms in the exponential tail series, then counts connected components of the block overlap graph.}
+  {}{proof-thm:sparse}
+
+\ReaderSymbol{proof-thm:sparse}{r}
+  {Spacing block size}{Positive integer}
+  {The number $h+1$ of consecutive original spacings that can merge into one gap.}
+  {}{proof-thm:sparse}
+\ReaderSymbol{proof-thm:sparse}{\Pr}
+  {Probability in the spacing model}{Probability measure}
+  {Probability under the joint law of the independent mean-one exponential variables representing the circle spacings.}
+  {}{proof-thm:sparse}

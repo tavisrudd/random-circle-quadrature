@@ -10,7 +10,7 @@ Tavis Rudd · December 2026
 
 Five equally spaced points on the circle integrate every trigonometric
 polynomial of degree at most three with equal weights. Shift one point
-by a hundredth of a turn. Every gap is still shorter than a
+by four hundredths of a turn. Every gap is still shorter than a
 quarter turn, yet no choice of weights restores exact integration.
 
 Now sample $M$ points independently and uniformly. After seeing them,
@@ -29,6 +29,15 @@ probability some deletion prevents even nonnegative weights.
 The longest arc that can be emptied predicts the threshold. To prove
 that enough nodes remain, we control the total length of long gaps
 in each short arc and rotate a regular grid separately in each arc.
+
+For nonnegative rules with no individual weight bounds, we also
+prove two more precise statements. Write $n=k+1$. For fixed $h$ and
+$M/n=\log M+h\log\log M+x$ with bounded $x$, the test that no surviving gap exceeds $1/n$ decides
+feasibility for every allowed deletion simultaneously with high
+probability. The probability of success against all such deletions is
+$\exp(-e^{-x}/h!)+o(1)$. The least number of deletions that defeat
+quadrature equals the smallest count in an open arc of length $1/n$
+except with probability at most $Cn^3/M$.
 
 ## Building the paper
 
